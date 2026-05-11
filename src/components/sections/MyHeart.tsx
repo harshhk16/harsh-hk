@@ -176,14 +176,13 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
             <div className="columns-1 md:columns-3 lg:columns-4 gap-8 w-full max-w-7xl px-6">
               {heartImages.map((img, idx) => {
-                // Deterministic entry direction
+                // Directions for entry - mixed for cinematic feel
                 const directions = [
-                  { x: -100, y: 0, rotate: -15 }, // From Left
-                  { x: 100, y: 0, rotate: 15 },  // From Right
-                  { x: 0, y: 100, rotate: 0 },   // From Bottom
+                  { x: -150, y: 0, rotate: -25 }, // From Left
+                  { x: 150, y: 0, rotate: 25 },  // From Right
+                  { x: 0, y: 150, rotate: 0 },   // From Bottom
                 ];
                 const entry = directions[idx % directions.length];
-                
                 const config = imageConfigs[idx];
 
                 return (
@@ -194,26 +193,27 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                       x: entry.x, 
                       y: entry.y, 
                       rotate: entry.rotate,
-                      filter: 'blur(20px) brightness(1.5)' 
+                      filter: 'blur(30px) brightness(1.3)' 
                     }}
-                    animate={{ 
+                    whileInView={{ 
                       opacity: 1, 
                       x: 0, 
                       y: 0, 
-                      rotate: [entry.rotate, 0, -1, 1, 0], // Settle with wiggle
+                      rotate: 0,
                       filter: 'blur(0px) brightness(1)' 
                     }}
+                    viewport={{ once: true, amount: 0.2, margin: "-10% 0px -10% 0px" }}
                     transition={{ 
-                      delay: idx * 0.15, 
-                      duration: 1.8, 
-                      ease: [0.22, 1, 0.36, 1] 
+                      duration: 2.2, 
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: (idx % 3) * 0.15 
                     }}
                     className="mb-8 break-inside-avoid"
                   >
                     <motion.div
                       animate={config ? {
-                        rotate: [-1.5, 1.5, -1.5],
-                        y: [-5, 5, -5],
+                        rotate: [-1.8, 1.8, -1.8],
+                        y: [-10, 10, -10],
                       } : {}}
                       transition={config ? {
                         repeat: Infinity,
@@ -224,7 +224,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                       whileHover={{ 
                         scale: 1.05, 
                         rotate: 0,
-                        filter: 'drop-shadow(0 0 40px rgba(13,148,255,0.3))'
+                        filter: 'drop-shadow(0 0 30px rgba(13,148,255,0.4))'
                       }}
                       className="polaroid relative group overflow-hidden cursor-pointer"
                     >
@@ -235,6 +235,8 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                           fill
                           className="object-cover transition-transform duration-1000 group-hover:scale-110"
                         />
+                        {/* Soft blue aura on hover */}
+                        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                       </div>
                     </motion.div>
                   </motion.div>
