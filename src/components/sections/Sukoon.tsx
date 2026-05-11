@@ -44,9 +44,9 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
     const allImgsCount = images.length + collageImages.length;
     const newConfigs = Array.from({ length: allImgsCount }).map((_, i) => {
       const directions = [
-        { x: -100, y: 0, rotate: -15 },
-        { x: 100, y: 0, rotate: 15 },
-        { x: 0, y: 100, rotate: 0 },
+        { x: -120, y: 0, rotate: -15 },
+        { x: 120, y: 0, rotate: 15 },
+        { x: 0, y: 120, rotate: 0 },
       ];
       const selectedDir = directions[i % directions.length];
       
@@ -56,19 +56,12 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         entryRotate: selectedDir.rotate,
         wiggleDuration: 4 + Math.random() * 4,
         wiggleDelay: Math.random() * -8,
-        collageRotate: (Math.random() - 0.5) * 10,
+        collageRotate: (Math.random() - 0.5) * 12,
         collageDelay: (i % 5) * 0.15
       };
     });
     setConfigs(newConfigs);
   }, []);
-
-  // Hidden Audio for Sukoon Section
-  useEffect(() => {
-    if (isActive) {
-      // Audio is handled by the YouTube iframe below
-    }
-  }, [isActive]);
 
   const AnimatedImage = ({ src, index, fullWidth = false, isCollage = false }: { src: string, index: number, fullWidth?: boolean, isCollage?: boolean }) => {
     const config = configs[index] || {
@@ -79,8 +72,8 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
 
     return (
       <div className={cn(
-        "overflow-visible", 
-        isCollage ? "mb-2 break-inside-avoid px-1" : "p-1 mb-1"
+        "overflow-visible relative", 
+        isCollage ? "mb-2 break-inside-avoid px-0.5" : "p-1 mb-1"
       )}>
         <motion.div
           initial={{ 
@@ -103,14 +96,14 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
             ease: [0.22, 1, 0.36, 1],
             delay: isCollage ? config.collageDelay : 0 
           }}
-          className="relative"
+          className="relative w-full"
         >
           <motion.div
             animate={{
               rotate: isCollage 
-                ? [config.collageRotate - 1, config.collageRotate + 1, config.collageRotate - 1] 
+                ? [config.collageRotate - 1.5, config.collageRotate + 1.5, config.collageRotate - 1.5] 
                 : [-0.8, 0.8, -0.8],
-              y: isCollage ? [-5, 5, -5] : [-4, 4, -4],
+              y: isCollage ? [-6, 6, -6] : [-4, 4, -4],
             }}
             transition={{
               repeat: Infinity,
@@ -125,9 +118,9 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
               zIndex: 50
             }}
             className={cn(
-              "relative bg-white shadow-xl transition-all duration-700",
+              "relative bg-white shadow-2xl transition-all duration-700",
               isCollage 
-                ? "rounded-none border-[0.5px] border-white/80 aspect-[3/4] w-full"
+                ? "rounded-none border-[0.5px] border-white/95 aspect-[3/4] w-full"
                 : "rounded-[2rem] border-[0.5px] border-white/60 aspect-square w-full",
               fullWidth && !isCollage ? "aspect-[16/10]" : ""
             )}
@@ -140,11 +133,11 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
                 src={src}
                 alt={`Sukoon Memory ${index + 1}`}
                 fill
-                className="object-cover transition-transform duration-[5s] group-hover:scale-110"
+                className="object-cover transition-transform duration-[5s] hover:scale-110"
                 sizes="(max-width: 768px) 100vw, 50vw"
                 priority={index < 3}
               />
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
+              <div className="absolute inset-0 bg-primary/5 opacity-0 hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
             </div>
           </motion.div>
         </motion.div>
@@ -154,7 +147,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
 
   return (
     <div className="flex flex-col items-center max-w-6xl mx-auto px-2 md:px-6 pb-48 overflow-x-hidden">
-      {/* Autoplay Audio - Start at 1:07 */}
+      {/* Autoplay Audio Handler via YouTube IFrame */}
       {isActive && (
         <div className="hidden">
           <iframe 
@@ -165,7 +158,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Maa Kali Divine Header */}
+      {/* Maa Kali Divine Header - Elegant Size */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ 
@@ -178,17 +171,17 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-8 py-5 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-20 text-center max-w-[220px] w-full"
+        className="glass relative px-6 py-4 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-16 text-center max-w-[180px] w-full"
       >
         <div className="absolute inset-0 bg-primary/10 blur-3xl rounded-[3rem] -z-10" />
-        <h2 className="font-headline text-3xl md:text-4xl text-black font-bold tracking-tight neon-text-blue leading-tight">
+        <h2 className="font-headline text-2xl md:text-3xl text-black font-bold tracking-tight neon-text-blue leading-tight">
           Maa Kali
         </h2>
-        <div className="text-[9px] text-primary/60 uppercase tracking-[0.5em] mt-1.5 font-bold font-body">Divine Serenity</div>
+        <div className="text-[8px] text-primary/60 uppercase tracking-[0.4em] mt-1 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Upper Immersive Gallery */}
-      <div className="w-full space-y-1 mb-32 px-1">
+      {/* Upper Immersive Gallery - Stays Exactly the Same */}
+      <div className="w-full space-y-1 mb-24 px-1">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         <div className="grid grid-cols-2 gap-1">
           <AnimatedImage src={images[1]} index={1} />
@@ -207,29 +200,29 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         <AnimatedImage src={images[9]} index={9} fullWidth />
       </div>
 
-      {/* Repeated Aesthetic Collage Section */}
-      <div className="w-full mt-20 relative">
+      {/* Bottom Repeated Aesthetic Collage Section */}
+      <div className="w-full mt-10 relative">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
-          <div className="h-[1px] w-48 bg-primary/30 mx-auto mb-10" />
+          <div className="h-[1px] w-32 bg-primary/30 mx-auto mb-8" />
           <motion.h3 
             animate={{ 
-              scale: [1, 1.05, 1],
-              opacity: [0.8, 1, 0.8]
+              scale: [1, 1.03, 1],
+              opacity: [0.9, 1, 0.9]
             }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="font-headline text-6xl md:text-9xl text-black font-bold tracking-tighter neon-text-blue uppercase"
+            className="font-headline text-7xl md:text-9xl text-black font-bold tracking-tighter neon-text-blue uppercase"
           >
             Sukoon
           </motion.h3>
         </motion.div>
 
-        {/* The Tight Pinterest-Style Collage */}
-        <div className="columns-2 md:columns-3 gap-2 w-full px-1 overflow-visible">
+        {/* The Tight Pinterest-Style Collage - Fix for Visibility */}
+        <div className="columns-2 md:columns-3 gap-1.5 w-full px-1 overflow-visible">
           {collageImages.map((src, idx) => (
             <AnimatedImage 
               key={`collage-${idx}`} 
