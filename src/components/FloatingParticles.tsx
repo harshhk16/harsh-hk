@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -11,21 +10,21 @@ interface Particle {
   size: number;
   duration: number;
   delay: number;
-  type: 'star' | 'heart' | 'glow';
+  opacity: number;
 }
 
 export function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const newParticles: Particle[] = Array.from({ length: 40 }).map((_, i) => ({
+    const newParticles: Particle[] = Array.from({ length: 30 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * (i % 5 === 0 ? 15 : 4) + 2,
-      duration: Math.random() * 20 + 10,
-      delay: Math.random() * -20,
-      type: i % 10 === 0 ? 'heart' : i % 4 === 0 ? 'glow' : 'star',
+      size: Math.random() * 12 + 8,
+      duration: Math.random() * 15 + 15,
+      delay: Math.random() * -30,
+      opacity: Math.random() * 0.3 + 0.1,
     }));
     setParticles(newParticles);
   }, []);
@@ -38,41 +37,34 @@ export function FloatingParticles() {
           className="absolute"
           style={{
             left: `${p.x}%`,
-            top: `${p.y}%`,
-            opacity: 0,
-            animation: `float-particle ${p.duration}s linear infinite ${p.delay}s`,
+            top: '110vh',
+            opacity: p.opacity,
+            animation: `float-up ${p.duration}s linear infinite ${p.delay}s`,
           }}
         >
-          {p.type === 'heart' ? (
-            <Heart 
-              size={p.size} 
-              className="text-primary fill-primary/40 blur-[1px]" 
-              style={{ filter: 'drop-shadow(0 0 10px rgba(13,68,250,0.8))' }}
-            />
-          ) : p.type === 'glow' ? (
-            <div 
-              className="rounded-full bg-secondary/30 blur-xl" 
-              style={{ width: p.size * 5, height: p.size * 5 }} 
-            />
-          ) : (
-            <div 
-              className="rounded-full bg-white blur-[1px]" 
-              style={{ width: p.size, height: p.size }} 
-            />
-          )}
+          <Heart 
+            size={p.size} 
+            className="text-primary/40 fill-primary/20 blur-[0.5px]" 
+            style={{ filter: 'drop-shadow(0 0 5px rgba(13,148,255,0.3))' }}
+          />
         </div>
       ))}
       <style jsx>{`
-        @keyframes float-particle {
+        @keyframes float-up {
           0% {
-            transform: translateY(110vh) translateX(0) scale(1);
-            opacity: 0;
+            transform: translateY(0) translateX(0) rotate(0deg);
           }
-          10% { opacity: 0.6; }
-          90% { opacity: 0.6; }
+          25% {
+            transform: translateY(-30vh) translateX(15px) rotate(10deg);
+          }
+          50% {
+            transform: translateY(-60vh) translateX(-15px) rotate(-10deg);
+          }
+          75% {
+            transform: translateY(-90vh) translateX(10px) rotate(5deg);
+          }
           100% {
-            transform: translateY(-10vh) translateX(${Math.random() * 100 - 50}px) scale(0.5);
-            opacity: 0;
+            transform: translateY(-130vh) translateX(0) rotate(0deg);
           }
         }
       `}</style>
