@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -17,6 +18,17 @@ type Tab = 'home' | 'heart' | 'sukoon' | 'only_you';
 export default function SoulfulSerenade() {
   const [activeTab, setActiveTab] = useState<Tab>('home');
   const [loading, setLoading] = useState(true);
+
+  // Tab Scroll Reset Fix: Always start at the top when switching sections
+  useEffect(() => {
+    if (!loading) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant' // Instant for clean switch, animations handle the "feel"
+      });
+    }
+  }, [activeTab, loading]);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 2000);
