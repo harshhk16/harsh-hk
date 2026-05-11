@@ -45,19 +45,41 @@ export default function HomeSection() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-y-24 md:gap-x-12 relative w-full pt-12">
         {homeImages.map((img, idx) => {
-          const rotation = idx % 2 === 0 ? idx * 1.5 : -idx * 1.5;
-          const yOffset = idx % 2 === 0 ? idx * 5 : -idx * 5;
+          const rotationBase = idx % 2 === 0 ? idx * 1.5 : -idx * 1.5;
+          const yOffsetBase = idx % 2 === 0 ? idx * 5 : -idx * 5;
+          
+          // Randomized wiggle parameters for natural feel
+          const wiggleDuration = 4 + Math.random() * 4;
+          const wiggleDelay = Math.random() * -5;
           
           return (
             <motion.div
               key={img.id}
-              initial={{ opacity: 0, y: 40, rotate: 0 }}
-              whileInView={{ opacity: 1, y: yOffset, rotate: rotation }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ 
+                opacity: 1, 
+                y: yOffsetBase,
+                rotate: rotationBase,
+              }}
               viewport={{ once: true }}
-              whileHover={{ scale: 1.03, rotate: 0, zIndex: 10, y: yOffset - 10 }}
-              className="relative group"
+              animate={{
+                rotate: [rotationBase - 1.5, rotationBase + 1.5, rotationBase - 1.5],
+                y: [yOffsetBase - 4, yOffsetBase + 4, yOffsetBase - 4],
+              }}
+              transition={{
+                rotate: { repeat: Infinity, duration: wiggleDuration, ease: "easeInOut", delay: wiggleDelay },
+                y: { repeat: Infinity, duration: wiggleDuration + 1, ease: "easeInOut", delay: wiggleDelay },
+                default: { duration: 1.2 }
+              }}
+              whileHover={{ 
+                scale: 1.05, 
+                rotate: 0, 
+                zIndex: 20,
+                filter: 'drop-shadow(0 0 30px rgba(13,148,255,0.4))'
+              }}
+              className="relative group cursor-pointer"
             >
-              <div className="polaroid relative group-hover:shadow-[0_20px_50px_rgba(13,148,255,0.15)] transition-all">
+              <div className="polaroid relative group-hover:shadow-[0_20px_60px_rgba(13,148,255,0.25)] transition-all duration-700">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm">
                   <Image
                     src={img.imageUrl}

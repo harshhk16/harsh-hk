@@ -23,7 +23,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
     if (phase !== 'idle') return;
     
     setPhase('exploding');
-    // Generate burst particles
     const hearts = Array.from({ length: 150 }).map((_, i) => ({
       id: i,
       x: 0,
@@ -33,7 +32,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
     }));
     setExplosionHearts(hearts);
 
-    // After 3 seconds, reveal content
     setTimeout(() => {
       setPhase('revealed');
     }, 3000);
@@ -41,7 +39,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden py-12">
-      {/* Audio Trigger - Starts as soon as click happens (exploding phase) */}
       {(phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
           <iframe 
@@ -79,7 +76,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                 </div>
               </motion.div>
               
-              {/* Spiritual Auras */}
               <motion.div 
                 animate={{ scale: [1, 2.5], opacity: [0.6, 0] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
@@ -95,7 +91,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-              className="px-6 py-3 rounded-full glass border-white/60 shadow-xl"
+              className="px-8 py-4 rounded-full glass border-white/60 shadow-xl"
             >
               <p className="font-body text-black text-sm md:text-base font-bold tracking-wider italic">
                 Aee click to karo pagal Aatam
@@ -111,7 +107,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] flex items-center justify-center pointer-events-none"
           >
-            {/* The Massive Burst */}
             {explosionHearts.map((h) => (
               <motion.div
                 key={h.id}
@@ -129,14 +124,12 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
               </motion.div>
             ))}
             
-            {/* Central Glow Particle Burst */}
             <motion.div 
               animate={{ scale: [0, 30], opacity: [0.8, 0] }}
               transition={{ duration: 2 }}
               className="w-20 h-20 bg-primary/30 rounded-full blur-[100px]"
             />
             
-            {/* Heartbeat Pulse Ring */}
             <motion.div
               initial={{ scale: 0, opacity: 1, borderWidth: 10 }}
               animate={{ scale: 8, opacity: 0, borderWidth: 0 }}
@@ -166,27 +159,73 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             </header>
 
             <div className="columns-1 md:columns-3 lg:columns-4 gap-8 w-full max-w-7xl px-6">
-              {heartImages.map((img, idx) => (
-                <motion.div
-                  key={img.id}
-                  initial={{ opacity: 0, y: 60, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ delay: idx * 0.1, duration: 0.8 }}
-                  whileHover={{ y: -10, scale: 1.02 }}
-                  className="mb-8 break-inside-avoid"
-                >
-                  <div className="polaroid relative group overflow-hidden">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden">
-                      <Image
-                        src={img.imageUrl}
-                        alt={img.description}
-                        fill
-                        className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+              {heartImages.map((img, idx) => {
+                // Random entry direction for cinematic reveal
+                const directions = [
+                  { x: -100, y: 0, rotate: -15 }, // From Left
+                  { x: 100, y: 0, rotate: 15 },  // From Right
+                  { x: 0, y: 100, rotate: 0 },   // From Bottom
+                ];
+                const entry = directions[idx % directions.length];
+                
+                // Random wiggle timing
+                const wiggleDuration = 5 + Math.random() * 5;
+                const wiggleDelay = Math.random() * -10;
+
+                return (
+                  <motion.div
+                    key={img.id}
+                    initial={{ 
+                      opacity: 0, 
+                      x: entry.x, 
+                      y: entry.y, 
+                      rotate: entry.rotate,
+                      filter: 'blur(20px) brightness(1.5)' 
+                    }}
+                    animate={{ 
+                      opacity: 1, 
+                      x: 0, 
+                      y: 0, 
+                      rotate: [entry.rotate, 0, -1, 1, 0], // Settle with wiggle
+                      filter: 'blur(0px) brightness(1)' 
+                    }}
+                    transition={{ 
+                      delay: idx * 0.15, 
+                      duration: 1.8, 
+                      ease: [0.22, 1, 0.36, 1] 
+                    }}
+                    className="mb-8 break-inside-avoid"
+                  >
+                    <motion.div
+                      animate={{
+                        rotate: [-1.5, 1.5, -1.5],
+                        y: [-5, 5, -5],
+                      }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: wiggleDuration,
+                        ease: "easeInOut",
+                        delay: wiggleDelay
+                      }}
+                      whileHover={{ 
+                        scale: 1.05, 
+                        rotate: 0,
+                        filter: 'drop-shadow(0 0 40px rgba(13,148,255,0.3))'
+                      }}
+                      className="polaroid relative group overflow-hidden cursor-pointer"
+                    >
+                      <div className="relative aspect-[4/5] w-full overflow-hidden">
+                        <Image
+                          src={img.imageUrl}
+                          alt={img.description}
+                          fill
+                          className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                        />
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         )}
