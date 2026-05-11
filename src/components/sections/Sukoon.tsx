@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -25,10 +26,12 @@ interface AnimationConfig {
   entryRotate: number;
   wiggleDuration: number;
   wiggleDelay: number;
+  collageRotate: number;
+  collageDelay: number;
 }
 
 export default function SukoonSection({ isActive }: { isActive?: boolean }) {
-  const [isPlaying, setIsPlaying] = useState(true); // Default to true for autoplay requirement
+  const [isPlaying, setIsPlaying] = useState(true);
   const [configs, setConfigs] = useState<AnimationConfig[]>([]);
 
   useEffect(() => {
@@ -46,45 +49,53 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         entryRotate: selectedDir.rotate,
         wiggleDuration: 4 + Math.random() * 4,
         wiggleDelay: Math.random() * -8,
+        collageRotate: (Math.random() - 0.5) * 15,
+        collageDelay: Math.random() * 0.5
       };
     });
     setConfigs(newConfigs);
-  }, []);
+    
+    if (isActive) {
+      setIsPlaying(true);
+    }
+  }, [isActive]);
 
-  const AnimatedImage = ({ src, index, fullWidth = false }: { src: string, index: number, fullWidth?: boolean }) => {
+  const AnimatedImage = ({ src, index, fullWidth = false, isCollage = false }: { src: string, index: number, fullWidth?: boolean, isCollage?: boolean }) => {
     const config = configs[index];
     if (!config) return null;
 
     return (
-      <div className="p-1 overflow-visible mb-1">
+      <div className={cn("overflow-visible", isCollage ? "mb-8 break-inside-avoid p-4" : "p-1 mb-1")}>
         <motion.div
           initial={{ 
             opacity: 0, 
             x: config.entryX, 
             y: config.entryY, 
-            rotate: config.entryRotate,
+            rotate: isCollage ? config.collageRotate : config.entryRotate,
             filter: 'blur(30px) brightness(1.2)'
           }}
           whileInView={{ 
             opacity: 1, 
             x: 0, 
             y: 0, 
-            rotate: 0,
+            rotate: isCollage ? config.collageRotate : 0,
             filter: 'blur(0px) brightness(1)'
           }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ 
             duration: 2, 
             ease: [0.22, 1, 0.36, 1],
-            delay: (index % 2) * 0.1 
+            delay: isCollage ? config.collageDelay : (index % 2) * 0.1 
           }}
           className="relative"
         >
           <div className="p-3 overflow-visible">
             <motion.div
               animate={{
-                rotate: [-1, 1, -1],
-                y: [-4, 4, -4],
+                rotate: isCollage 
+                  ? [config.collageRotate - 1, config.collageRotate + 1, config.collageRotate - 1] 
+                  : [-1, 1, -1],
+                y: isCollage ? [-5, 5, -5] : [-4, 4, -4],
               }}
               transition={{
                 repeat: Infinity,
@@ -93,15 +104,21 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
                 delay: config.wiggleDelay
               }}
               whileHover={{ 
-                scale: 1.04,
-                filter: 'drop-shadow(0 0 20px rgba(13,148,255,0.2))'
+                scale: 1.06,
+                rotate: isCollage ? config.collageRotate : 0,
+                filter: 'drop-shadow(0 0 25px rgba(13,148,255,0.3))',
+                zIndex: 50
               }}
               className={cn(
                 "relative group rounded-[1.8rem] border-[0.5px] border-white/60 bg-white shadow-xl transition-all duration-700",
-                fullWidth ? "aspect-[16/10] w-full" : "aspect-square w-full"
+                fullWidth ? "aspect-[16/10] w-full" : "aspect-square w-full",
+                isCollage && "polaroid p-2 pb-8"
               )}
             >
-              <div className="relative w-full h-full overflow-hidden rounded-[1.75rem] m-[0.5px]">
+              <div className={cn(
+                "relative w-full h-full overflow-hidden rounded-[1.75rem] m-[0.5px]",
+                isCollage && "rounded-[1rem]"
+              )}>
                 <Image
                   src={src}
                   alt={`Sukoon Memory ${index + 1}`}
@@ -120,9 +137,9 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   };
 
   return (
-    <div className="flex flex-col items-center max-w-5xl mx-auto px-1 md:px-6 pb-32 overflow-x-hidden">
-      {/* Hidden Audio via YouTube IFrame - Start directly from 1:07 */}
-      {isPlaying && (
+    <div className="flex flex-col items-center max-w-6xl mx-auto px-1 md:px-6 pb-32 overflow-x-hidden">
+      {/* Hidden Audio via YouTube IFrame - Starts from 1:07 */}
+      {isPlaying && isActive && (
         <div className="hidden">
           <iframe 
             width="1" height="1" 
@@ -132,7 +149,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Floating Music Controller + Arrow Indicator */}
+      {/* Floating Music Controller */}
       <div className="fixed top-24 right-6 z-[40] flex flex-col items-center gap-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -140,7 +157,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           transition={{ repeat: Infinity, duration: 2 }}
           className="text-primary"
         >
-          <ArrowDown size={32} strokeWidth={3} className="drop-shadow-[0_0_10px_rgba(13,148,255,0.5)]" />
+          <ArrowDown size={45} strokeWidth={3} className="drop-shadow-[0_0_15px_rgba(13,148,255,0.6)]" />
         </motion.div>
 
         <motion.button
@@ -148,11 +165,11 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.9 }}
           className={cn(
-            "w-20 h-20 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
+            "w-24 h-24 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
             isPlaying ? "bg-primary/20 text-primary animate-pulse" : "bg-white/95 text-black"
           )}
         >
-          {isPlaying ? <Pause size={36} fill="currentColor" /> : <Play size={36} fill="currentColor" className="ml-1" />}
+          {isPlaying ? <Pause size={48} fill="currentColor" /> : <Play size={48} fill="currentColor" className="ml-1" />}
         </motion.button>
       </div>
 
@@ -169,17 +186,17 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-12 py-10 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[360px] w-full"
+        className="glass relative px-16 py-12 rounded-[3rem] border-[0.5px] border-primary/20 shadow-2xl mb-16 text-center max-w-[420px] w-full"
       >
-        <div className="absolute inset-0 bg-primary/5 blur-2xl rounded-[2.5rem] -z-10" />
-        <h2 className="font-headline text-5xl md:text-7xl text-black font-bold tracking-tight neon-text-blue">
+        <div className="absolute inset-0 bg-primary/5 blur-3xl rounded-[3rem] -z-10" />
+        <h2 className="font-headline text-6xl md:text-8xl text-black font-bold tracking-tight neon-text-blue">
           Maa Kali
         </h2>
-        <div className="text-[11px] text-primary/60 uppercase tracking-[0.5em] mt-4 font-bold font-body">Divine Serenity</div>
+        <div className="text-[12px] text-primary/60 uppercase tracking-[0.5em] mt-5 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Gallery Layout - Optimized for Phone View */}
-      <div className="w-full space-y-0.5 px-1">
+      {/* Primary Gallery Layout - Mobile Responsive */}
+      <div className="w-full space-y-0.5 px-1 mb-24">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         
         <div className="grid grid-cols-2 gap-0.5">
@@ -202,6 +219,32 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
         
         <AnimatedImage src={images[9]} index={9} fullWidth />
+      </div>
+
+      {/* Aesthetic Polaroid Collage Section */}
+      <div className="w-full mt-32">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <div className="h-[1px] w-48 bg-primary/30 mx-auto mb-8" />
+          <h3 className="font-headline text-3xl md:text-5xl text-black/60 italic tracking-widest uppercase">
+            Memories of Peace
+          </h3>
+        </motion.div>
+
+        <div className="columns-2 md:columns-3 lg:columns-4 gap-4 w-full px-4 overflow-visible">
+          {images.map((src, idx) => (
+            <AnimatedImage 
+              key={`collage-${idx}`} 
+              src={src} 
+              index={idx} 
+              isCollage 
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

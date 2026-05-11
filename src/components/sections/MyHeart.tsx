@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -13,9 +14,18 @@ interface HeartAnimationConfig {
   wiggleDelay: number;
 }
 
+interface ExplosionHeart {
+  id: number;
+  size: number;
+  angle: number;
+  distance: number;
+  delay: number;
+  duration: number;
+}
+
 export default function MyHeartSection({ isActive }: { isActive: boolean }) {
   const [phase, setPhase] = useState<'idle' | 'exploding' | 'revealed'>('idle');
-  const [explosionHearts, setExplosionHearts] = useState<{ id: number, x: number, y: number, size: number, angle: number }[]>([]);
+  const [explosionHearts, setExplosionHearts] = useState<ExplosionHeart[]>([]);
   const [imageConfigs, setImageConfigs] = useState<HeartAnimationConfig[]>([]);
 
   useEffect(() => {
@@ -39,22 +49,24 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
     if (phase !== 'idle') return;
     
     setPhase('exploding');
-    const hearts = Array.from({ length: 150 }).map((_, i) => ({
+    const hearts = Array.from({ length: 160 }).map((_, i) => ({
       id: i,
-      x: 0,
-      y: 0,
-      size: Math.random() * 40 + 10,
+      size: Math.random() * 30 + 10,
       angle: Math.random() * 360,
+      distance: Math.random() * 800 + 200,
+      delay: Math.random() * 0.5,
+      duration: Math.random() * 2 + 1,
     }));
     setExplosionHearts(hearts);
 
     setTimeout(() => {
       setPhase('revealed');
-    }, 3000);
+    }, 2500);
   };
 
   return (
     <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-x-hidden py-12">
+      {/* Cinematic Audio Trigger */}
       {(phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
           <iframe 
@@ -71,7 +83,8 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             key="idle"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.5, opacity: 0 }}
+            exit={{ scale: 0, opacity: 0, filter: 'blur(20px)' }}
+            transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-12 cursor-pointer relative"
             onClick={triggerExplosion}
           >
@@ -79,7 +92,11 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
               <motion.div
                 animate={{ 
                   scale: [1, 1.15, 1],
-                  filter: ['drop-shadow(0 0 20px rgba(13,148,255,0.3))', 'drop-shadow(0 0 60px rgba(13,148,255,0.7))', 'drop-shadow(0 0 20px rgba(13,148,255,0.3))']
+                  filter: [
+                    'drop-shadow(0 0 20px rgba(13,148,255,0.3))', 
+                    'drop-shadow(0 0 60px rgba(13,148,255,0.7))', 
+                    'drop-shadow(0 0 20px rgba(13,148,255,0.3))'
+                  ]
                 }}
                 transition={{ repeat: Infinity, duration: 0.6, ease: "easeInOut" }}
                 className="text-primary relative z-10"
@@ -109,6 +126,41 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
               </p>
             </motion.div>
           </motion.div>
+        )}
+
+        {phase === 'exploding' && (
+          <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center">
+             <motion.div 
+               initial={{ scale: 0, opacity: 1 }}
+               animate={{ scale: 4, opacity: 0 }}
+               transition={{ duration: 1 }}
+               className="absolute w-40 h-40 rounded-full bg-primary/20 blur-[100px]"
+             />
+             {explosionHearts.map((h) => {
+               const rad = (h.angle * Math.PI) / 180;
+               return (
+                 <motion.div
+                   key={h.id}
+                   initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                   animate={{ 
+                     x: Math.cos(rad) * h.distance, 
+                     y: Math.sin(rad) * h.distance,
+                     scale: [0, 1, 0.5],
+                     opacity: [1, 1, 0],
+                     rotate: h.angle * 2
+                   }}
+                   transition={{ 
+                     duration: h.duration, 
+                     delay: h.delay, 
+                     ease: "easeOut" 
+                   }}
+                   className="absolute text-primary"
+                 >
+                   <Heart size={h.size} fill="currentColor" className="blur-[1px] opacity-80" />
+                 </motion.div>
+               );
+             })}
+          </div>
         )}
 
         {phase === 'revealed' && (
@@ -182,7 +234,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                         }}
                         className="polaroid relative group overflow-visible cursor-pointer"
                       >
-                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2.2rem]">
+                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.4rem]">
                           <Image
                             src={img.imageUrl}
                             alt={img.description}
