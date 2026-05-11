@@ -16,14 +16,13 @@ export function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    // Reduced count for better mobile performance
     const newParticles: Particle[] = Array.from({ length: 12 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       size: Math.random() * 8 + 6,
-      duration: Math.random() * 20 + 20, // Slower for premium feel
+      duration: Math.random() * 15 + 20,
       delay: Math.random() * -40,
-      opacity: Math.random() * 0.2 + 0.05,
+      opacity: Math.random() * 0.15 + 0.05,
     }));
     setParticles(newParticles);
   }, []);
@@ -38,7 +37,7 @@ export function FloatingParticles() {
             left: `${p.x}%`,
             bottom: '-10%',
             opacity: p.opacity,
-            animation: `float-up-simple ${p.duration}s linear infinite ${p.delay}s`,
+            animation: `float-up-gpu ${p.duration}s linear infinite ${p.delay}s`,
             willChange: 'transform',
           }}
         >
@@ -49,7 +48,7 @@ export function FloatingParticles() {
         </div>
       ))}
       <style jsx>{`
-        @keyframes float-up-simple {
+        @keyframes float-up-gpu {
           0% {
             transform: translate3d(0, 0, 0) rotate(0deg);
           }

@@ -12,12 +12,11 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
   const [localHearts, setLocalHearts] = useState<{ id: number; x: number; size: number; duration: number; delay: number }[]>([]);
 
   useEffect(() => {
-    // Reduced hearts for performance
-    const hearts = Array.from({ length: 20 }).map((_, i) => ({
+    const hearts = Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 12 + 6,
-      duration: Math.random() * 15 + 15,
+      size: Math.random() * 12 + 8,
+      duration: Math.random() * 10 + 15,
       delay: Math.random() * -30,
     }));
     setLocalHearts(hearts);
@@ -44,6 +43,7 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
               delay: h.delay,
               ease: "linear"
             }}
+            style={{ willChange: 'transform' }}
             className="absolute"
             style={{ left: `${h.x}%` }}
           >
@@ -101,9 +101,10 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
       <div className="relative z-10 w-full max-w-3xl px-4 py-4 overflow-visible flex justify-center items-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
+          animate={{ opacity: 1, scale: 1.1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
-          className="relative w-full aspect-square max-w-[500px]"
+          style={{ willChange: 'transform, opacity' }}
+          className="relative w-full aspect-square max-w-[650px] md:max-w-[800px]"
         >
           {mainImage && (
             <Image
@@ -112,6 +113,7 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
               fill
               className="object-contain"
               priority
+              sizes="(max-width: 768px) 100vw, 800px"
             />
           )}
         </motion.div>

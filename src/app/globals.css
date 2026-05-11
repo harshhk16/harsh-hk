@@ -41,10 +41,12 @@
   }
 }
 
-/* Optimized Performance Classes */
+/* Optimized Performance Classes with GPU Acceleration */
 .glass {
   @apply bg-white/40 backdrop-blur-md border border-white/40 shadow-lg;
   transform: translate3d(0,0,0);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 
 .glass-nav {
@@ -55,6 +57,7 @@
 .polaroid {
   @apply bg-white p-1.5 pb-6 shadow-[0_8px_20px_rgba(0,0,0,0.05)] transition-all duration-300 rounded-none border-[0.5px] border-black/5;
   transform: translate3d(0,0,0);
+  will-change: transform;
 }
 
 .neon-text-blue {
@@ -76,6 +79,7 @@
 
 .animate-float {
   animation: float 10s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes pulse-soft {
@@ -89,4 +93,16 @@
 
 .bg-spiritual-fog {
   background: radial-gradient(circle at center, rgba(13, 148, 255, 0.03) 0%, transparent 70%);
+  transform: translate3d(0,0,0);
+}
+
+/* GPU Accelerated Wiggle */
+@keyframes wiggle {
+  0%, 100% { transform: translate3d(0,0,0) rotate(var(--wiggle-rot, 2deg)); }
+  50% { transform: translate3d(0,-4px,0) rotate(calc(var(--wiggle-rot, 2deg) * -1)); }
+}
+
+.animate-wiggle {
+  animation: wiggle 5s ease-in-out infinite;
+  will-change: transform;
 }

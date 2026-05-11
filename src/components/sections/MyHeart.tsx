@@ -31,13 +31,13 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
     if (phase !== 'idle') return;
     
     setPhase('exploding');
-    // Reduced explosion count for better mobile performance
-    const hearts = Array.from({ length: 60 }).map((_, i) => ({
+    // GPU Optimized particle count
+    const hearts = Array.from({ length: 50 }).map((_, i) => ({
       id: i,
-      size: Math.random() * 20 + 8,
+      size: Math.random() * 20 + 10,
       angle: Math.random() * 360,
-      distance: Math.random() * 500 + 100,
-      delay: Math.random() * 0.3,
+      distance: Math.random() * 450 + 100,
+      delay: Math.random() * 0.2,
     }));
     setExplosionHearts(hearts);
 
@@ -48,7 +48,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-x-hidden py-12">
-      {/* Cinematic Audio Trigger */}
       {(phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
           <iframe 
@@ -118,6 +117,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                      delay: h.delay, 
                      ease: "easeOut" 
                    }}
+                   style={{ willChange: 'transform' }}
                    className="absolute text-primary"
                  >
                    <Heart size={h.size} fill="currentColor" />
@@ -158,6 +158,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                         fill
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, 25vw"
+                        loading="lazy"
                       />
                     </div>
                   </motion.div>

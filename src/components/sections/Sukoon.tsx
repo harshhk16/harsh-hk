@@ -27,7 +27,7 @@ const collageImages = [
 ];
 
 export default function SukoonSection({ isActive }: { isActive?: boolean }) {
-  const GalleryItem = ({ src, index, fullWidth = false }: { src: string, index: number, fullWidth?: boolean }) => (
+  const GalleryItem = ({ src, fullWidth = false }: { src: string, fullWidth?: boolean }) => (
     <div className={cn("p-1 mb-1", fullWidth ? "w-full" : "w-1/2")}>
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
@@ -39,32 +39,35 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           fullWidth ? "aspect-[16/10]" : "aspect-square"
         )}
       >
-        <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+        <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" />
       </motion.div>
     </div>
   );
 
   const PolaroidFrame = ({ src, index }: { src: string, index: number }) => {
     const config = [
-      { x: '10%', rotate: 4 },
-      { x: '-12%', rotate: -5 },
-      { x: '6%', rotate: 3 },
-      { x: '-8%', rotate: -6 },
-      { x: '9%', rotate: 5 },
+      { rotate: 4, x: 10 },
+      { rotate: -5, x: -12 },
+      { rotate: 3, x: 6 },
+      { rotate: -6, x: -8 },
+      { rotate: 5, x: 9 },
     ][index % 5];
     
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20, rotate: config.rotate * 1.5 }}
+        initial={{ opacity: 0, y: 30, rotate: config.rotate * 1.5 }}
         whileInView={{ opacity: 1, y: 0, rotate: config.rotate }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="relative w-full max-w-[280px] sm:max-w-[320px] mx-auto mb-12"
-        style={{ x: config.x }}
+        className="relative w-full max-w-[320px] mx-auto mb-4"
+        style={{ x: `${config.x}%`, willChange: 'transform' }}
       >
-        <div className="bg-white p-2 pb-14 shadow-lg border-[0.5px] border-black/5 relative group">
-          <div className="relative aspect-square w-full overflow-hidden">
-            <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 90vw, 40vw" />
+        <div 
+          className="bg-white p-3 pb-16 shadow-xl border-[0.5px] border-black/5 relative animate-wiggle"
+          style={{ '--wiggle-rot': `${config.rotate}deg` } as any}
+        >
+          <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 80vw, 300px" loading="lazy" />
           </div>
         </div>
       </motion.div>
@@ -83,48 +86,49 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Divine Header - Optimized */}
+      {/* Divine Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="glass relative px-10 py-8 md:px-16 md:py-12 rounded-[3rem] border-primary/10 shadow-xl mb-24 text-center max-w-[380px] w-full"
+        className="glass relative px-12 py-10 md:px-20 md:py-14 rounded-[3.5rem] border-primary/10 shadow-xl mb-24 text-center max-w-[500px] w-full"
       >
-        <h2 className="font-headline text-4xl md:text-5xl text-black font-bold neon-text-blue leading-tight mb-2">
+        <h2 className="font-headline text-5xl md:text-7xl text-black font-bold neon-text-blue leading-tight mb-3">
           Maa Kali
         </h2>
-        <div className="text-[10px] md:text-xs text-primary/70 uppercase tracking-[0.5em] font-bold">Divine Serenity</div>
+        <div className="text-[12px] md:text-sm text-primary/70 uppercase tracking-[0.6em] font-bold">Divine Serenity</div>
       </motion.div>
 
+      {/* Upper Gallery */}
       <div className="w-full space-y-1 mb-32">
-        <GalleryItem src={images[0]} index={0} fullWidth />
+        <GalleryItem src={images[0]} fullWidth />
         <div className="flex gap-1">
-          <GalleryItem src={images[1]} index={1} />
-          <GalleryItem src={images[2]} index={2} />
+          <GalleryItem src={images[1]} />
+          <GalleryItem src={images[2]} />
         </div>
-        <GalleryItem src={images[5]} index={5} fullWidth />
+        <GalleryItem src={images[5]} fullWidth />
         <div className="flex gap-1">
-          <GalleryItem src={images[7]} index={7} />
-          <GalleryItem src={images[8]} index={8} />
+          <GalleryItem src={images[7]} />
+          <GalleryItem src={images[8]} />
         </div>
-        <GalleryItem src={images[9]} index={9} fullWidth />
+        <GalleryItem src={images[9]} fullWidth />
       </div>
 
-      {/* Collage Section - Optimized */}
+      {/* Collage Section */}
       <div className="w-full relative pt-10">
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center mb-24"
+          className="text-center mb-16"
         >
-          <div className="h-[1px] w-32 bg-primary/20 mx-auto mb-8" />
-          <h3 className="font-headline text-6xl md:text-8xl text-black font-bold tracking-tighter neon-text-blue uppercase">
+          <div className="h-[1px] w-32 bg-primary/20 mx-auto mb-10" />
+          <h3 className="font-headline text-7xl md:text-9xl text-black font-bold tracking-tighter neon-text-blue uppercase animate-pulse-soft">
             Sukoon
           </h3>
         </motion.div>
 
-        <div className="relative flex flex-col items-center w-full px-4 max-w-lg mx-auto">
+        <div className="relative flex flex-col items-center w-full px-2 max-w-md mx-auto space-y-2">
           {collageImages.map((src, idx) => (
             <PolaroidFrame key={`collage-${idx}`} src={src} index={idx} />
           ))}
