@@ -30,24 +30,20 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
   const triggerExplosion = () => {
     if (phase !== 'idle') return;
-    
     setPhase('exploding');
-    const hearts = Array.from({ length: 60 }).map((_, i) => ({
+    const hearts = Array.from({ length: 80 }).map((_, i) => ({
       id: i,
-      size: Math.random() * 20 + 10,
+      size: Math.random() * 24 + 8,
       angle: Math.random() * 360,
-      distance: Math.random() * 500 + 100,
-      delay: Math.random() * 0.15,
+      distance: Math.random() * 600 + 200,
+      delay: Math.random() * 0.2,
     }));
     setExplosionHearts(hearts);
-
-    setTimeout(() => {
-      setPhase('revealed');
-    }, 1200);
+    setTimeout(() => setPhase('revealed'), 1000);
   };
 
   return (
-    <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-x-hidden py-12">
+    <div className="relative min-h-[85vh] flex flex-col items-center justify-center py-12">
       {isActive && (phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
           <iframe 
@@ -62,36 +58,31 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
         {phase === 'idle' && (
           <motion.div
             key="idle"
-            initial={{ scale: 0.95, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
-            transition={{ duration: 0.5 }}
             className="flex flex-col items-center gap-12 cursor-pointer relative"
             onClick={triggerExplosion}
           >
             <div className="relative flex items-center justify-center">
               <motion.div
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ repeat: Infinity, duration: 1, ease: "easeInOut" }}
+                animate={{ scale: [1, 1.08, 1] }}
+                transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
                 className="text-primary relative z-10"
               >
-                <Heart size={200} fill="currentColor" />
+                <Heart size={220} fill="currentColor" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                   <span className="font-headline text-white text-lg md:text-xl tracking-tighter">
-                     Click Here Ji 💙
-                   </span>
+                   <span className="font-headline text-white text-xl tracking-tighter">Click Ji 💙</span>
                 </div>
               </motion.div>
-              
               <motion.div 
-                animate={{ scale: [1, 1.8], opacity: [0.3, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
-                className="absolute inset-0 border-2 border-primary/20 rounded-full"
+                animate={{ scale: [1, 2], opacity: [0.4, 0] }}
+                transition={{ repeat: Infinity, duration: 1.2 }}
+                className="absolute inset-0 border-4 border-primary/20 rounded-full"
               />
             </div>
-
-            <div className="px-6 py-3 rounded-full glass border-white/60">
-              <p className="font-body text-black text-sm font-bold tracking-wider italic">
+            <div className="px-8 py-3 rounded-full glass border-white/80 shadow-lg">
+              <p className="font-body text-black text-sm font-bold tracking-widest italic uppercase">
                 Aee click to karo pagal Aatam
               </p>
             </div>
@@ -109,16 +100,12 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                    animate={{ 
                      x: Math.cos(rad) * h.distance, 
                      y: Math.sin(rad) * h.distance,
-                     scale: [0, 1.2, 0],
+                     scale: [0, 1.5, 0],
                      opacity: [1, 0]
                    }}
-                   transition={{ 
-                     duration: 0.8, 
-                     delay: h.delay, 
-                     ease: "easeOut" 
-                   }}
-                   style={{ willChange: 'transform' }}
+                   transition={{ duration: 1.2, delay: h.delay, ease: "easeOut" }}
                    className="absolute text-primary"
+                   style={{ transform: 'translate3d(0,0,0)' }}
                  >
                    <Heart size={h.size} fill="currentColor" />
                  </motion.div>
@@ -132,41 +119,42 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             key="revealed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="w-full flex flex-col items-center"
+            className="w-full flex flex-col items-center max-w-7xl mx-auto px-4"
           >
-            <header className="mb-16 text-center">
-              <h2 className="font-headline text-4xl md:text-6xl text-black/80 neon-text-blue mb-4">
-                My Heart Beats For You
+            <header className="mb-24 text-center">
+              <h2 className="font-headline text-5xl md:text-8xl text-black font-bold tracking-tight mb-4">
+                My Heart Beats
               </h2>
-              <div className="h-[1px] w-32 bg-primary/20 mx-auto" />
+              <div className="h-[1.5px] w-32 bg-primary/30 mx-auto" />
             </header>
 
-            <div className="columns-1 md:columns-2 lg:columns-4 gap-4 w-full max-w-7xl px-4">
+            <div className="relative w-full sm:columns-2 lg:columns-4 gap-6">
               {heartImages.map((img, idx) => {
-                const rotation = idx % 2 === 0 ? (idx % 4 + 1) : -(idx % 4 + 1);
+                const rotation = idx % 2 === 0 ? (idx % 4 + 3) : -(idx % 4 + 3);
+                const entryX = idx % 2 === 0 ? -50 : 50;
+
                 return (
-                  <div key={img.id} className="mb-8 break-inside-avoid">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20, rotate: rotation * 2, filter: 'blur(5px)' }}
-                      whileInView={{ opacity: 1, y: 0, rotate: rotation, filter: 'blur(0px)' }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      transition={{ duration: 0.7 }}
-                      style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
-                      className="bg-white p-2 pb-6 shadow-md border-[0.5px] border-black/5 rounded-none animate-wiggle"
-                      style={{ '--wiggle-rot': `${rotation}deg` } as any}
-                    >
-                      <div className="relative aspect-[4/5] w-full overflow-hidden">
-                        <Image
-                          src={img.imageUrl}
-                          alt={img.description}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 100vw, 25vw"
-                          loading="lazy"
-                        />
-                      </div>
-                    </motion.div>
-                  </div>
+                  <motion.div
+                    key={img.id}
+                    initial={{ opacity: 0, x: entryX, rotate: rotation * 1.5, filter: 'blur(10px)' }}
+                    whileInView={{ opacity: 1, x: 0, rotate: rotation, filter: 'blur(0px)' }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 1, ease: "easeOut", delay: idx * 0.05 }}
+                    style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
+                    className="mb-8 break-inside-avoid bg-white p-1.5 pb-8 shadow-xl border-[0.5px] border-black/5 rounded-none animate-wiggle"
+                    style={{ '--wiggle-rot': `${rotation}deg` } as any}
+                  >
+                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-50">
+                      <Image
+                        src={img.imageUrl}
+                        alt={img.description}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 25vw"
+                        loading="lazy"
+                      />
+                    </div>
+                  </motion.div>
                 );
               })}
             </div>
