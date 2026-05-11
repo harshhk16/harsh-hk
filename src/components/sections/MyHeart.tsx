@@ -54,7 +54,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
   };
 
   return (
-    <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden py-12">
+    <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-x-hidden py-12">
       {(phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
           <iframe 
@@ -97,11 +97,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                 transition={{ repeat: Infinity, duration: 1.5 }}
                 className="absolute inset-0 border-2 border-primary/40 rounded-full"
               />
-              <motion.div 
-                animate={{ scale: [1, 4], opacity: [0.2, 0] }}
-                transition={{ repeat: Infinity, duration: 2.5, delay: 0.2 }}
-                className="absolute inset-0 border-2 border-primary/20 rounded-full"
-              />
             </div>
 
             <motion.div
@@ -113,45 +108,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                 Aee click to karo pagal Aatam
               </p>
             </motion.div>
-          </motion.div>
-        )}
-
-        {phase === 'exploding' && (
-          <motion.div
-            key="exploding"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center pointer-events-none"
-          >
-            {explosionHearts.map((h) => (
-              <motion.div
-                key={h.id}
-                initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
-                animate={{ 
-                  x: Math.cos(h.angle) * 1000, 
-                  y: Math.sin(h.angle) * 1000 - 500,
-                  scale: [0, 2, 0.5],
-                  opacity: [1, 1, 0]
-                }}
-                transition={{ duration: 3, ease: "easeOut" }}
-                className="absolute text-primary"
-              >
-                <Heart size={h.size} fill="currentColor" className="blur-[0.5px]" />
-              </motion.div>
-            ))}
-            
-            <motion.div 
-              animate={{ scale: [0, 30], opacity: [0.8, 0] }}
-              transition={{ duration: 2 }}
-              className="w-20 h-20 bg-primary/30 rounded-full blur-[100px]"
-            />
-            
-            <motion.div
-              initial={{ scale: 0, opacity: 1, borderWidth: 10 }}
-              animate={{ scale: 8, opacity: 0, borderWidth: 0 }}
-              transition={{ duration: 1, repeat: 2 }}
-              className="absolute w-40 h-40 border-primary rounded-full"
-            />
           </motion.div>
         )}
 
@@ -174,72 +130,70 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
               <div className="h-[1px] w-48 bg-primary/30 mx-auto" />
             </header>
 
-            <div className="columns-1 md:columns-3 lg:columns-4 gap-8 w-full max-w-7xl px-6">
+            <div className="columns-1 md:columns-3 lg:columns-4 gap-8 w-full max-w-7xl px-6 overflow-visible">
               {heartImages.map((img, idx) => {
-                // Directions for entry - mixed for cinematic feel
                 const directions = [
-                  { x: -150, y: 0, rotate: -25 }, // From Left
-                  { x: 150, y: 0, rotate: 25 },  // From Right
-                  { x: 0, y: 150, rotate: 0 },   // From Bottom
+                  { x: -150, y: 0, rotate: -25 },
+                  { x: 150, y: 0, rotate: 25 },
+                  { x: 0, y: 150, rotate: 0 },
                 ];
                 const entry = directions[idx % directions.length];
                 const config = imageConfigs[idx];
 
                 return (
-                  <motion.div
-                    key={img.id}
-                    initial={{ 
-                      opacity: 0, 
-                      x: entry.x, 
-                      y: entry.y, 
-                      rotate: entry.rotate,
-                      filter: 'blur(30px) brightness(1.3)' 
-                    }}
-                    whileInView={{ 
-                      opacity: 1, 
-                      x: 0, 
-                      y: 0, 
-                      rotate: 0,
-                      filter: 'blur(0px) brightness(1)' 
-                    }}
-                    viewport={{ once: true, amount: 0.2, margin: "-10% 0px -10% 0px" }}
-                    transition={{ 
-                      duration: 2.2, 
-                      ease: [0.22, 1, 0.36, 1],
-                      delay: (idx % 3) * 0.15 
-                    }}
-                    className="mb-8 break-inside-avoid"
-                  >
+                  <div key={img.id} className="mb-12 break-inside-avoid p-4 overflow-visible">
                     <motion.div
-                      animate={config ? {
-                        rotate: [-1.8, 1.8, -1.8],
-                        y: [-10, 10, -10],
-                      } : {}}
-                      transition={config ? {
-                        repeat: Infinity,
-                        duration: config.wiggleDuration,
-                        ease: "easeInOut",
-                        delay: config.wiggleDelay
-                      } : {}}
-                      whileHover={{ 
-                        scale: 1.05, 
-                        rotate: 0,
-                        filter: 'drop-shadow(0 0 30px rgba(13,148,255,0.4))'
+                      initial={{ 
+                        opacity: 0, 
+                        x: entry.x, 
+                        y: entry.y, 
+                        rotate: entry.rotate,
+                        filter: 'blur(30px) brightness(1.3)' 
                       }}
-                      className="polaroid relative group overflow-hidden cursor-pointer"
+                      whileInView={{ 
+                        opacity: 1, 
+                        x: 0, 
+                        y: 0, 
+                        rotate: 0,
+                        filter: 'blur(0px) brightness(1)' 
+                      }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ 
+                        duration: 2.2, 
+                        ease: [0.22, 1, 0.36, 1],
+                        delay: (idx % 3) * 0.15 
+                      }}
                     >
-                      <div className="relative aspect-[4/5] w-full overflow-hidden">
-                        <Image
-                          src={img.imageUrl}
-                          alt={img.description}
-                          fill
-                          className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                        />
-                        {/* Soft blue aura on hover */}
-                        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-                      </div>
+                      <motion.div
+                        animate={config ? {
+                          rotate: [-1.8, 1.8, -1.8],
+                          y: [-10, 10, -10],
+                        } : {}}
+                        transition={config ? {
+                          repeat: Infinity,
+                          duration: config.wiggleDuration,
+                          ease: "easeInOut",
+                          delay: config.wiggleDelay
+                        } : {}}
+                        whileHover={{ 
+                          scale: 1.05, 
+                          rotate: 0,
+                          filter: 'drop-shadow(0 0 30px rgba(13,148,255,0.4))'
+                        }}
+                        className="polaroid relative group overflow-visible cursor-pointer"
+                      >
+                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2.2rem]">
+                          <Image
+                            src={img.imageUrl}
+                            alt={img.description}
+                            fill
+                            className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                          />
+                          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                        </div>
+                      </motion.div>
                     </motion.div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
