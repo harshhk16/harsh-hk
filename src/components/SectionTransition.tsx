@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -14,11 +13,12 @@ export function SectionTransition({ children, isActive }: SectionTransitionProps
     <AnimatePresence mode="wait">
       {isActive && (
         <motion.div
-          initial={{ opacity: 0, filter: 'blur(20px)', y: 20 }}
-          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-          exit={{ opacity: 0, filter: 'blur(20px)', y: -20 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="min-h-screen w-full pt-12 pb-32 px-6"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="min-h-screen w-full pt-12 pb-32 px-4"
+          style={{ willChange: 'transform, opacity' }}
         >
           {children}
         </motion.div>

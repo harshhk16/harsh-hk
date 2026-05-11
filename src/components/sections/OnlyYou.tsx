@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -13,13 +12,13 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
   const [localHearts, setLocalHearts] = useState<{ id: number; x: number; size: number; duration: number; delay: number }[]>([]);
 
   useEffect(() => {
-    // Generate many hearts for an immersive section
-    const hearts = Array.from({ length: 70 }).map((_, i) => ({
+    // Reduced hearts for performance
+    const hearts = Array.from({ length: 20 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 20 + 10,
-      duration: Math.random() * 10 + 10,
-      delay: Math.random() * -20,
+      size: Math.random() * 12 + 6,
+      duration: Math.random() * 15 + 15,
+      delay: Math.random() * -30,
     }));
     setLocalHearts(hearts);
     
@@ -29,8 +28,7 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
   const mainImage = PlaceHolderImages.find(img => img.id === 'only_you_main')?.imageUrl;
 
   return (
-    <div className="relative min-h-[95vh] flex flex-col items-center py-8 px-4 overflow-hidden">
-      {/* Local Immersive Hearts - Magical Atmosphere */}
+    <div className="relative min-h-[90vh] flex flex-col items-center py-8 px-4 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none z-0">
         {localHearts.map((h) => (
           <motion.div
@@ -38,8 +36,7 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
             initial={{ y: '110vh', opacity: 0 }}
             animate={{ 
               y: '-20vh', 
-              opacity: [0, 0.5, 0],
-              x: [0, Math.sin(h.id) * 50, 0]
+              opacity: [0, 0.4, 0],
             }}
             transition={{ 
               duration: h.duration, 
@@ -50,16 +47,11 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
             className="absolute"
             style={{ left: `${h.x}%` }}
           >
-            <Heart 
-              size={h.size} 
-              className="text-primary/60 fill-primary/30 blur-[1px]" 
-              style={{ filter: 'drop-shadow(0 0 15px rgba(13,148,255,0.5))' }}
-            />
+            <Heart size={h.size} className="text-primary/30 fill-primary/10" />
           </motion.div>
         ))}
       </div>
 
-      {/* Hidden Audio via YouTube IFrame */}
       {isPlaying && isActive && (
         <div className="hidden">
           <iframe 
@@ -70,76 +62,53 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
         </div>
       )}
 
-      {/* Big Animated Arrow Indicator - Guidance */}
       {!isPlaying && (
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: [0, 15, 0] }}
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: [0, 10, 0] }}
           transition={{ 
             opacity: { duration: 1 },
-            y: { repeat: Infinity, duration: 1.5, ease: "easeInOut" }
+            y: { repeat: Infinity, duration: 2, ease: "easeInOut" }
           }}
           className="relative z-20 mb-6 flex flex-col items-center"
         >
-          <span className="text-sm uppercase tracking-[0.5em] text-primary font-bold mb-3 neon-text-blue">Play Our Song</span>
-          <ArrowDown size={40} strokeWidth={3} className="text-primary drop-shadow-[0_0_12px_rgba(13,148,255,0.6)]" />
+          <span className="text-xs uppercase tracking-[0.4em] text-primary/70 font-bold mb-2">Play Our Song</span>
+          <ArrowDown size={32} className="text-primary/60" />
         </motion.div>
       )}
 
-      {/* LARGE Luxury Music Controller */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
+        initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="relative z-20 mb-10"
+        className="relative z-20 mb-12"
       >
         <motion.button
           onClick={() => setIsPlaying(!isPlaying)}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          animate={{ y: [0, -10, 0] }}
-          transition={{ 
-            y: { repeat: Infinity, duration: 4, ease: "easeInOut" },
-            default: { duration: 0.5 }
-          }}
+          whileTap={{ scale: 0.95 }}
           className={cn(
-            "w-28 h-28 rounded-full flex items-center justify-center glass border-white/90 shadow-[0_25px_60px_rgba(0,0,0,0.12)] transition-all duration-700",
-            isPlaying ? "bg-primary/20 text-primary" : "bg-white/95 text-black"
+            "w-24 h-24 rounded-full flex items-center justify-center glass border-white transition-colors duration-500",
+            isPlaying ? "text-primary" : "text-black"
           )}
         >
           {isPlaying ? (
-            <Pause size={48} fill="currentColor" className="animate-pulse" />
+            <Pause size={40} fill="currentColor" />
           ) : (
-            <Play size={48} fill="currentColor" className="ml-2" />
+            <Play size={40} fill="currentColor" className="ml-1" />
           )}
         </motion.button>
-        <div className="absolute -inset-8 bg-primary/10 blur-[80px] rounded-full -z-10 animate-pulse-soft" />
       </motion.div>
 
-      {/* HUGE Hero PNG Image - Transparent and Clean */}
-      <div className="relative z-10 w-full max-w-4xl px-4 py-8 overflow-visible flex justify-center items-center">
+      <div className="relative z-10 w-full max-w-3xl px-4 py-4 overflow-visible flex justify-center items-center">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ 
-            opacity: 1, 
-            scale: 1.1,
-            rotate: [-1.5, 1.5, -1.5],
-            y: [-15, 15, -15]
-          }}
-          transition={{ 
-            opacity: { duration: 2 },
-            scale: { duration: 2.5, ease: "easeOut" },
-            rotate: { repeat: Infinity, duration: 12, ease: "easeInOut" },
-            y: { repeat: Infinity, duration: 14, ease: "easeInOut" }
-          }}
-          className="relative w-full aspect-square"
-          style={{ 
-            filter: 'drop-shadow(0 35px 50px rgba(0,0,0,0.08))' 
-          }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          className="relative w-full aspect-square max-w-[500px]"
         >
           {mainImage && (
             <Image
               src={mainImage}
-              alt="Only You Hero"
+              alt=""
               fill
               className="object-contain"
               priority
@@ -148,15 +117,14 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
         </motion.div>
       </div>
 
-      {/* Emotional Romantic Footer */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 2 }}
-        className="mt-8 text-center relative z-10"
+        viewport={{ once: true }}
+        transition={{ delay: 0.5, duration: 1 }}
+        className="mt-12 text-center relative z-10"
       >
-        <div className="h-[1px] w-32 bg-primary/30 mx-auto mb-8" />
-        <p className="font-body text-black/70 text-2xl md:text-3xl lg:text-4xl italic font-medium tracking-widest leading-relaxed">
+        <p className="font-body text-black/60 text-xl md:text-3xl italic font-medium tracking-wide leading-relaxed">
           "In every lifetime, it will always be you."
         </p>
       </motion.div>

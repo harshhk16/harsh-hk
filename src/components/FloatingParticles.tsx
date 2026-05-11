@@ -6,7 +6,6 @@ import { Heart } from 'lucide-react';
 interface Particle {
   id: number;
   x: number;
-  y: number;
   size: number;
   duration: number;
   delay: number;
@@ -17,14 +16,14 @@ export function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const newParticles: Particle[] = Array.from({ length: 30 }).map((_, i) => ({
+    // Reduced count for better mobile performance
+    const newParticles: Particle[] = Array.from({ length: 12 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 12 + 8,
-      duration: Math.random() * 15 + 15,
-      delay: Math.random() * -30,
-      opacity: Math.random() * 0.3 + 0.1,
+      size: Math.random() * 8 + 6,
+      duration: Math.random() * 20 + 20, // Slower for premium feel
+      delay: Math.random() * -40,
+      opacity: Math.random() * 0.2 + 0.05,
     }));
     setParticles(newParticles);
   }, []);
@@ -37,34 +36,25 @@ export function FloatingParticles() {
           className="absolute"
           style={{
             left: `${p.x}%`,
-            top: '110vh',
+            bottom: '-10%',
             opacity: p.opacity,
-            animation: `float-up ${p.duration}s linear infinite ${p.delay}s`,
+            animation: `float-up-simple ${p.duration}s linear infinite ${p.delay}s`,
+            willChange: 'transform',
           }}
         >
           <Heart 
             size={p.size} 
-            className="text-primary/40 fill-primary/20 blur-[0.5px]" 
-            style={{ filter: 'drop-shadow(0 0 5px rgba(13,148,255,0.3))' }}
+            className="text-primary/30 fill-primary/10" 
           />
         </div>
       ))}
       <style jsx>{`
-        @keyframes float-up {
+        @keyframes float-up-simple {
           0% {
-            transform: translateY(0) translateX(0) rotate(0deg);
-          }
-          25% {
-            transform: translateY(-30vh) translateX(15px) rotate(10deg);
-          }
-          50% {
-            transform: translateY(-60vh) translateX(-15px) rotate(-10deg);
-          }
-          75% {
-            transform: translateY(-90vh) translateX(10px) rotate(5deg);
+            transform: translate3d(0, 0, 0) rotate(0deg);
           }
           100% {
-            transform: translateY(-130vh) translateX(0) rotate(0deg);
+            transform: translate3d(0, -120vh, 0) rotate(360deg);
           }
         }
       `}</style>

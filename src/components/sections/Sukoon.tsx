@@ -1,7 +1,6 @@
-
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -28,108 +27,52 @@ const collageImages = [
 ];
 
 export default function SukoonSection({ isActive }: { isActive?: boolean }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const AnimatedImage = ({ src, index, fullWidth = false }: { src: string, index: number, fullWidth?: boolean }) => {
-    return (
-      <div className={cn("overflow-visible relative p-1 mb-1", fullWidth ? "w-full" : "w-1/2")}>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className={cn(
-            "relative bg-white shadow-xl transition-all duration-700 rounded-[2rem] border-[0.5px] border-white/60 w-full overflow-hidden",
-            fullWidth ? "aspect-[16/10]" : "aspect-square"
-          )}
-        >
-          <Image
-            src={src}
-            alt={`Sukoon Memory ${index + 1}`}
-            fill
-            className="object-cover transition-transform duration-[5s] hover:scale-110"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            priority={index < 3}
-          />
-          <div className="absolute inset-0 bg-primary/5 opacity-0 hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
-        </motion.div>
-      </div>
-    );
-  };
+  const GalleryItem = ({ src, index, fullWidth = false }: { src: string, index: number, fullWidth?: boolean }) => (
+    <div className={cn("p-1 mb-1", fullWidth ? "w-full" : "w-1/2")}>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.8 }}
+        className={cn(
+          "relative bg-white shadow-md border-[0.5px] border-white/60 overflow-hidden",
+          fullWidth ? "aspect-[16/10]" : "aspect-square"
+        )}
+      >
+        <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+      </motion.div>
+    </div>
+  );
 
   const PolaroidFrame = ({ src, index }: { src: string, index: number }) => {
-    // Config for scattered but non-overlapping vertical layout
-    const scatterConfigs = [
-      { x: '12%', rotate: 5, zIndex: 10, entryDir: 'right' },
-      { x: '-15%', rotate: -6, zIndex: 15, entryDir: 'left' },
-      { x: '8%', rotate: 4, zIndex: 12, entryDir: 'right' },
-      { x: '-10%', rotate: -7, zIndex: 18, entryDir: 'bottom' },
-      { x: '10%', rotate: 6, zIndex: 14, entryDir: 'bottom' },
-    ];
-
-    const config = scatterConfigs[index % scatterConfigs.length];
+    const config = [
+      { x: '10%', rotate: 4 },
+      { x: '-12%', rotate: -5 },
+      { x: '6%', rotate: 3 },
+      { x: '-8%', rotate: -6 },
+      { x: '9%', rotate: 5 },
+    ][index % 5];
     
     return (
       <motion.div
-        initial={{ 
-          opacity: 0, 
-          x: config.entryDir === 'left' ? -100 : config.entryDir === 'right' ? 100 : 0,
-          y: config.entryDir === 'bottom' ? 100 : 0,
-          rotate: config.rotate * 2,
-          filter: 'blur(20px)'
-        }}
-        whileInView={{ 
-          opacity: 1, 
-          x: config.x, 
-          y: 0, 
-          rotate: config.rotate,
-          filter: 'blur(0px)'
-        }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ 
-          duration: 1.8, 
-          ease: [0.22, 1, 0.36, 1],
-          delay: index * 0.1 
-        }}
-        style={{ zIndex: config.zIndex }}
-        className="relative w-full max-w-[300px] sm:max-w-[340px] mx-auto mb-16"
+        initial={{ opacity: 0, y: 20, rotate: config.rotate * 1.5 }}
+        whileInView={{ opacity: 1, y: 0, rotate: config.rotate }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        className="relative w-full max-w-[280px] sm:max-w-[320px] mx-auto mb-12"
+        style={{ x: config.x }}
       >
-        <motion.div
-          animate={{
-            rotate: [config.rotate - 0.5, config.rotate + 0.5, config.rotate - 0.5],
-            y: [0, 5, 0],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 6 + index,
-            ease: "easeInOut",
-          }}
-          className="bg-white p-2.5 pb-16 shadow-[0_15px_45px_rgba(0,0,0,0.1)] border-[0.5px] border-white/50 relative group cursor-pointer"
-        >
+        <div className="bg-white p-2 pb-14 shadow-lg border-[0.5px] border-black/5 relative group">
           <div className="relative aspect-square w-full overflow-hidden">
-            <Image
-              src={src}
-              alt={`Collage Memory ${index}`}
-              fill
-              className="object-cover grayscale-[0.1] contrast-[1.05] transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-110"
-              sizes="(max-width: 768px) 90vw, 40vw"
-            />
+            <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 90vw, 40vw" />
           </div>
-          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-        </motion.div>
+        </div>
       </motion.div>
     );
   };
 
-  if (!mounted) return null;
-
   return (
-    <div className="flex flex-col items-center max-w-6xl mx-auto px-4 pb-60 overflow-x-hidden">
-      {/* Autoplay Audio Handler via YouTube IFrame */}
+    <div className="flex flex-col items-center max-w-6xl mx-auto px-4 pb-40 overflow-x-hidden">
       {isActive && (
         <div className="hidden">
           <iframe 
@@ -140,71 +83,48 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Maa Kali Divine Header - ENLARGED */}
+      {/* Divine Header - Optimized */}
       <motion.div
-        initial={{ opacity: 0, y: -40 }}
-        animate={{ 
-          opacity: 1, 
-          y: [0, -12, 0],
-          rotate: [0, 0.8, 0, -0.8, 0]
-        }}
-        transition={{ 
-          opacity: { duration: 1.5 }, 
-          y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
-          rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
-        }}
-        className="glass relative px-12 py-10 md:px-20 md:py-14 rounded-[4rem] border-[0.5px] border-primary/20 shadow-2xl mb-24 text-center max-w-[420px] w-full"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="glass relative px-10 py-8 md:px-16 md:py-12 rounded-[3rem] border-primary/10 shadow-xl mb-24 text-center max-w-[380px] w-full"
       >
-        <div className="absolute inset-0 bg-primary/10 blur-[100px] rounded-[4rem] -z-10" />
-        <h2 className="font-headline text-4xl md:text-6xl text-black font-bold tracking-tight neon-text-blue leading-tight mb-2">
+        <h2 className="font-headline text-4xl md:text-5xl text-black font-bold neon-text-blue leading-tight mb-2">
           Maa Kali
         </h2>
-        <div className="text-xs md:text-sm text-primary/70 uppercase tracking-[0.6em] font-bold font-body">Divine Serenity</div>
+        <div className="text-[10px] md:text-xs text-primary/70 uppercase tracking-[0.5em] font-bold">Divine Serenity</div>
       </motion.div>
 
-      {/* Upper Immersive Gallery */}
-      <div className="w-full space-y-2 mb-40">
-        <AnimatedImage src={images[0]} index={0} fullWidth />
-        <div className="flex gap-2">
-          <AnimatedImage src={images[1]} index={1} />
-          <AnimatedImage src={images[2]} index={2} />
+      <div className="w-full space-y-1 mb-32">
+        <GalleryItem src={images[0]} index={0} fullWidth />
+        <div className="flex gap-1">
+          <GalleryItem src={images[1]} index={1} />
+          <GalleryItem src={images[2]} index={2} />
         </div>
-        <div className="flex gap-2">
-          <AnimatedImage src={images[3]} index={3} />
-          <AnimatedImage src={images[4]} index={4} />
+        <GalleryItem src={images[5]} index={5} fullWidth />
+        <div className="flex gap-1">
+          <GalleryItem src={images[7]} index={7} />
+          <GalleryItem src={images[8]} index={8} />
         </div>
-        <AnimatedImage src={images[5]} index={5} fullWidth />
-        <AnimatedImage src={images[6]} index={6} fullWidth />
-        <div className="flex gap-2">
-          <AnimatedImage src={images[7]} index={7} />
-          <AnimatedImage src={images[8]} index={8} />
-        </div>
-        <AnimatedImage src={images[9]} index={9} fullWidth />
+        <GalleryItem src={images[9]} index={9} fullWidth />
       </div>
 
-      {/* Scattered Polaroid Collage Section */}
-      <div className="w-full relative pt-20">
+      {/* Collage Section - Optimized */}
+      <div className="w-full relative pt-10">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center mb-32"
+          className="text-center mb-24"
         >
-          <div className="h-[1px] w-48 bg-primary/30 mx-auto mb-10" />
-          <motion.h3 
-            animate={{ 
-              scale: [1, 1.05, 1],
-              opacity: [0.8, 1, 0.8]
-            }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="font-headline text-7xl md:text-9xl text-black font-bold tracking-tighter neon-text-blue uppercase"
-          >
+          <div className="h-[1px] w-32 bg-primary/20 mx-auto mb-8" />
+          <h3 className="font-headline text-6xl md:text-8xl text-black font-bold tracking-tighter neon-text-blue uppercase">
             Sukoon
-          </motion.h3>
+          </h3>
         </motion.div>
 
-        {/* Scattered Scrapbook Container - Fixed Overlap */}
-        <div className="relative flex flex-col items-center w-full px-4 overflow-visible max-w-lg mx-auto">
+        <div className="relative flex flex-col items-center w-full px-4 max-w-lg mx-auto">
           {collageImages.map((src, idx) => (
             <PolaroidFrame key={`collage-${idx}`} src={src} index={idx} />
           ))}
