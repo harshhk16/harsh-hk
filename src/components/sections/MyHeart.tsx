@@ -8,9 +8,15 @@ import { Heart } from 'lucide-react';
 
 const heartImages = PlaceHolderImages.filter(img => img.id.startsWith('heart_'));
 
+interface HeartAnimationConfig {
+  wiggleDuration: number;
+  wiggleDelay: number;
+}
+
 export default function MyHeartSection({ isActive }: { isActive: boolean }) {
   const [phase, setPhase] = useState<'idle' | 'exploding' | 'revealed'>('idle');
   const [explosionHearts, setExplosionHearts] = useState<{ id: number, x: number, y: number, size: number, angle: number }[]>([]);
+  const [imageConfigs, setImageConfigs] = useState<HeartAnimationConfig[]>([]);
 
   useEffect(() => {
     if (!isActive) {
@@ -18,6 +24,16 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
       setExplosionHearts([]);
     }
   }, [isActive]);
+
+  useEffect(() => {
+    if (phase === 'revealed') {
+      const newConfigs = heartImages.map(() => ({
+        wiggleDuration: 5 + Math.random() * 5,
+        wiggleDelay: Math.random() * -10,
+      }));
+      setImageConfigs(newConfigs);
+    }
+  }, [phase]);
 
   const triggerExplosion = () => {
     if (phase !== 'idle') return;
@@ -160,7 +176,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
             <div className="columns-1 md:columns-3 lg:columns-4 gap-8 w-full max-w-7xl px-6">
               {heartImages.map((img, idx) => {
-                // Random entry direction for cinematic reveal
+                // Deterministic entry direction
                 const directions = [
                   { x: -100, y: 0, rotate: -15 }, // From Left
                   { x: 100, y: 0, rotate: 15 },  // From Right
@@ -168,9 +184,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                 ];
                 const entry = directions[idx % directions.length];
                 
-                // Random wiggle timing
-                const wiggleDuration = 5 + Math.random() * 5;
-                const wiggleDelay = Math.random() * -10;
+                const config = imageConfigs[idx];
 
                 return (
                   <motion.div
@@ -197,16 +211,16 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                     className="mb-8 break-inside-avoid"
                   >
                     <motion.div
-                      animate={{
+                      animate={config ? {
                         rotate: [-1.5, 1.5, -1.5],
                         y: [-5, 5, -5],
-                      }}
-                      transition={{
+                      } : {}}
+                      transition={config ? {
                         repeat: Infinity,
-                        duration: wiggleDuration,
+                        duration: config.wiggleDuration,
                         ease: "easeInOut",
-                        delay: wiggleDelay
-                      }}
+                        delay: config.wiggleDelay
+                      } : {}}
                       whileHover={{ 
                         scale: 1.05, 
                         rotate: 0,

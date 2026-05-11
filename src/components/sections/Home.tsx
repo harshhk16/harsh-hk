@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -16,7 +16,43 @@ const captions = [
   "Love lives here"
 ];
 
+interface ParticleConfig {
+  xRange: number[];
+  yRange: number[];
+  duration: number;
+  left: string;
+  top: string;
+  delay: number;
+}
+
+interface ImageAnimationConfig {
+  wiggleDuration: number;
+  wiggleDelay: number;
+}
+
 export default function HomeSection() {
+  const [particles, setParticles] = useState<ParticleConfig[]>([]);
+  const [imageConfigs, setImageConfigs] = useState<ImageAnimationConfig[]>([]);
+
+  useEffect(() => {
+    // Generate particles on mount to avoid hydration mismatch
+    const newParticles = [...Array(6)].map((_, i) => ({
+      xRange: [Math.random() * 400, Math.random() * 400],
+      yRange: [Math.random() * 200, Math.random() * 200],
+      duration: 4 + Math.random() * 4,
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      delay: i * 0.5
+    }));
+    setParticles(newParticles);
+
+    const newImageConfigs = homeImages.map(() => ({
+      wiggleDuration: 4 + Math.random() * 4,
+      wiggleDelay: Math.random() * -5,
+    }));
+    setImageConfigs(newImageConfigs);
+  }, []);
+
   return (
     <div className="flex flex-col items-center max-w-6xl mx-auto px-4 pb-20">
       {/* Premium Floating Glassmorphism Text Box */}
@@ -39,25 +75,25 @@ export default function HomeSection() {
         
         {/* Floating Particles Around Text */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {[...Array(6)].map((_, i) => (
+          {particles.map((p, i) => (
             <motion.div
               key={i}
               className="absolute w-1 h-1 bg-primary/30 rounded-full"
               animate={{
-                x: [Math.random() * 400, Math.random() * 400],
-                y: [Math.random() * 200, Math.random() * 200],
+                x: p.xRange,
+                y: p.yRange,
                 opacity: [0, 0.5, 0],
                 scale: [0, 1.5, 0]
               }}
               transition={{
-                duration: 4 + Math.random() * 4,
+                duration: p.duration,
                 repeat: Infinity,
                 ease: "easeInOut",
-                delay: i * 0.5
+                delay: p.delay
               }}
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                left: p.left,
+                top: p.top,
               }}
             />
           ))}
@@ -97,8 +133,7 @@ export default function HomeSection() {
           const rotationBase = idx % 2 === 0 ? idx * 1.5 : -idx * 1.5;
           const yOffsetBase = idx % 2 === 0 ? idx * 5 : -idx * 5;
           
-          const wiggleDuration = 4 + Math.random() * 4;
-          const wiggleDelay = Math.random() * -5;
+          const config = imageConfigs[idx];
           
           return (
             <motion.div
@@ -110,15 +145,15 @@ export default function HomeSection() {
                 rotate: rotationBase,
               }}
               viewport={{ once: true }}
-              animate={{
+              animate={config ? {
                 rotate: [rotationBase - 1.5, rotationBase + 1.5, rotationBase - 1.5],
                 y: [yOffsetBase - 4, yOffsetBase + 4, yOffsetBase - 4],
-              }}
-              transition={{
-                rotate: { repeat: Infinity, duration: wiggleDuration, ease: "easeInOut", delay: wiggleDelay },
-                y: { repeat: Infinity, duration: wiggleDuration + 1, ease: "easeInOut", delay: wiggleDelay },
+              } : {}}
+              transition={config ? {
+                rotate: { repeat: Infinity, duration: config.wiggleDuration, ease: "easeInOut", delay: config.wiggleDelay },
+                y: { repeat: Infinity, duration: config.wiggleDuration + 1, ease: "easeInOut", delay: config.wiggleDelay },
                 default: { duration: 1.2 }
-              }}
+              } : { duration: 1.2 }}
               whileHover={{ 
                 scale: 1.08, 
                 rotate: 0, 
