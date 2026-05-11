@@ -41,7 +41,6 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   const [configs, setConfigs] = useState<AnimationConfig[]>([]);
 
   useEffect(() => {
-    // Generate unique configs for all images (upper + collage)
     const allImgsCount = images.length + collageImages.length;
     const newConfigs = Array.from({ length: allImgsCount }).map((_, i) => {
       const directions = [
@@ -65,8 +64,11 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   }, []);
 
   const AnimatedImage = ({ src, index, fullWidth = false, isCollage = false }: { src: string, index: number, fullWidth?: boolean, isCollage?: boolean }) => {
-    const config = configs[index];
-    if (!config) return null;
+    const config = configs[index] || {
+      entryX: 0, entryY: 20, entryRotate: 0, 
+      wiggleDuration: 5, wiggleDelay: 0, 
+      collageRotate: 0, collageDelay: 0
+    };
 
     return (
       <div className={cn(
@@ -168,16 +170,16 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-6 py-4 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[240px] w-full"
+        className="glass relative px-6 py-4 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[200px] w-full"
       >
         <div className="absolute inset-0 bg-primary/5 blur-3xl rounded-[3rem] -z-10" />
-        <h2 className="font-headline text-3xl md:text-4xl text-black font-bold tracking-tight neon-text-blue leading-tight">
+        <h2 className="font-headline text-2xl md:text-3xl text-black font-bold tracking-tight neon-text-blue leading-tight">
           Maa Kali
         </h2>
-        <div className="text-[9px] text-primary/60 uppercase tracking-[0.4em] mt-2 font-bold font-body">Divine Serenity</div>
+        <div className="text-[8px] text-primary/60 uppercase tracking-[0.4em] mt-1 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Primary Immersive Gallery (Top Section) - Remains EXACTLY SAME */}
+      {/* Primary Immersive Gallery (Top Section) */}
       <div className="w-full space-y-0.5 px-0.5 mb-24">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         <div className="grid grid-cols-2 gap-0.5">
@@ -197,7 +199,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         <AnimatedImage src={images[9]} index={9} fullWidth />
       </div>
 
-      {/* Repeated Aesthetic Polaroid Collage (Bottom Section) */}
+      {/* Aesthetic Polaroid Collage (Bottom Section) */}
       <div className="w-full mt-32">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -216,7 +218,6 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           </h3>
         </motion.div>
 
-        {/* Tight, immersive collage layout with specified images */}
         <div className="columns-2 md:columns-3 gap-0.5 w-full px-0.5 overflow-visible">
           {collageImages.map((src, idx) => (
             <AnimatedImage 
