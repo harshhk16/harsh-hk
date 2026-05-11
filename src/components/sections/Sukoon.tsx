@@ -7,14 +7,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
 
 // For Sukoon, we use the global background image as a repeating spiritual motif
-const sukoonImages = [
-  PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '',
-];
+const globalBg = PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl;
+const sukoonImages = globalBg ? [globalBg, globalBg, globalBg, globalBg, globalBg, globalBg] : [];
 
 export default function SukoonSection() {
   return (

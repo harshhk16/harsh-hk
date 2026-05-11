@@ -25,7 +25,7 @@ export default function SoulfulSerenade() {
     return () => clearTimeout(timer);
   }, []);
 
-  const bgImage = PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl || '';
+  const bgImage = PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl;
 
   return (
     <main className="relative min-h-screen selection:bg-primary/50 selection:text-white">
@@ -61,13 +61,15 @@ export default function SoulfulSerenade() {
 
       {/* Fixed Background Image */}
       <div className="fixed inset-0 z-0">
-        <Image
-          src={bgImage}
-          alt="Sacred Background"
-          fill
-          className="object-cover opacity-15 grayscale-[0.5] blur-[2px]"
-          priority
-        />
+        {bgImage && (
+          <Image
+            src={bgImage}
+            alt="Sacred Background"
+            fill
+            className="object-cover opacity-15 grayscale-[0.5] blur-[2px]"
+            priority
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/40 to-background/90" />
         <div className="absolute inset-0 bg-[#191C25]/40 mix-blend-multiply" />
       </div>

@@ -22,7 +22,7 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
     setIsPlaying(true);
   };
 
-  const mainImage = PlaceHolderImages.find(img => img.id === 'only_you_main')?.imageUrl || '';
+  const mainImage = PlaceHolderImages.find(img => img.id === 'only_you_main')?.imageUrl;
 
   return (
     <div className="relative min-h-[80vh] flex flex-col items-center justify-center py-12 px-4 text-center">
@@ -76,12 +76,14 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
                 transition={{ duration: 2 }}
                 className="relative aspect-square w-full max-w-md rounded-2xl overflow-hidden z-10"
               >
-                <Image
-                  src={mainImage}
-                  alt="Special Moment"
-                  fill
-                  className="object-cover"
-                />
+                {mainImage && (
+                  <Image
+                    src={mainImage}
+                    alt="Special Moment"
+                    fill
+                    className="object-cover"
+                  />
+                )}
               </motion.div>
               <div className="absolute inset-0 z-20 pointer-events-none border-[10px] border-white/5 rounded-[2rem]" />
             </div>

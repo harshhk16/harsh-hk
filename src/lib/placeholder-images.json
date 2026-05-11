@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "global_background",
+      "description": "Kali Maa sacred image",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778489247/download_3_pyewh7.jpg",
+      "imageHint": "sacred goddess"
+    },
+    {
+      "id": "home_1",
+      "description": "Romantic memory 1",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478271/IMG-20260508-WA0037_jsmxbo.jpg",
+      "imageHint": "couple photo"
+    },
+    {
+      "id": "home_2",
+      "description": "Romantic memory 2",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478271/IMG-20260506-WA0012_sdd3a9.jpg",
+      "imageHint": "couple memory"
+    },
+    {
+      "id": "home_3",
+      "description": "Romantic memory 3",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478271/IMG-20260506-WA0018_gzlbji.jpg",
+      "imageHint": "romantic moment"
+    },
+    {
+      "id": "home_4",
+      "description": "Romantic memory 4",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478271/IMG-20260506-WA0028_fzietn.jpg",
+      "imageHint": "love memory"
+    },
+    {
+      "id": "home_5",
+      "description": "Romantic memory 5",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478270/IMG-20260331-WA0132_y8z552.jpg",
+      "imageHint": "together forever"
+    },
+    {
+      "id": "home_6",
+      "description": "Romantic memory 6",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478269/IMG-20251229-WA0026_j3o8hj.jpg",
+      "imageHint": "sweet memory"
+    },
+    {
+      "id": "home_7",
+      "description": "Romantic memory 7",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478270/IMG-20260326-WA0028_p2wm7q.jpg",
+      "imageHint": "forever love"
+    },
+    {
+      "id": "heart_1",
+      "description": "Heart collage 1",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478928/IMG-20260509-WA0037_fqmr5u.jpg",
+      "imageHint": "heart memory"
+    },
+    {
+      "id": "heart_2",
+      "description": "Heart collage 2",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478926/IMG-20260409-WA0015_kk7h2w.jpg",
+      "imageHint": "love story"
+    },
+    {
+      "id": "heart_3",
+      "description": "Heart collage 3",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478926/IMG_20260511_111144_bni8lo.jpg",
+      "imageHint": "precious moment"
+    },
+    {
+      "id": "heart_4",
+      "description": "Heart collage 4",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478927/IMG-20260509-WA0033_qahzia.jpg",
+      "imageHint": "soul mate"
+    },
+    {
+      "id": "heart_5",
+      "description": "Heart collage 5",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478925/IMG_20260511_111042_ppqspd.jpg",
+      "imageHint": "romantic walk"
+    },
+    {
+      "id": "heart_6",
+      "description": "Heart collage 6",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478925/IMG-20260331-WA0134_pcwgyq.jpg",
+      "imageHint": "smile"
+    },
+    {
+      "id": "heart_7",
+      "description": "Heart collage 7",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478925/IMG_20260511_111024_fn67m0.jpg",
+      "imageHint": "eyes contact"
+    },
+    {
+      "id": "heart_8",
+      "description": "Heart collage 8",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478926/IMG_20260511_111119_gwd4uv.jpg",
+      "imageHint": "together"
+    },
+    {
+      "id": "heart_9",
+      "description": "Heart collage 9",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778478926/IMG-20260420-WA0030_uur0om.jpg",
+      "imageHint": "endless love"
+    },
+    {
+      "id": "only_you_main",
+      "description": "Only you reveal image",
+      "imageUrl": "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778480402/20260511_114858_uutjml.png",
+      "imageHint": "exclusive photo"
+    }
+  ]
 }
