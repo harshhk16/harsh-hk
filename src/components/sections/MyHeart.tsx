@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -6,6 +5,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
+import { FloatingParticles } from '@/components/FloatingParticles';
 
 const heartImages = PlaceHolderImages.filter(img => img.id.startsWith('heart_'));
 
@@ -44,6 +44,9 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div className="relative min-h-[85vh] flex flex-col items-center justify-center py-12">
+      {/* High Density hearts for My Heart Tab */}
+      <FloatingParticles density="high" active={isActive} />
+
       {isActive && (phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
           <iframe 
@@ -72,7 +75,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
               >
                 <Heart size={220} fill="currentColor" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                   <span className="font-headline text-white text-xl tracking-tighter">Click Ji 💙</span>
+                   <span className="font-headline text-white text-xl tracking-tighter font-bold">Click Ji 💙</span>
                 </div>
               </motion.div>
               <motion.div 
@@ -121,27 +124,26 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             animate={{ opacity: 1 }}
             className="w-full flex flex-col items-center max-w-7xl mx-auto px-4"
           >
-            <header className="mb-24 text-center">
+            <header className="mb-16 text-center">
               <h2 className="font-headline text-5xl md:text-8xl text-black font-bold tracking-tight mb-4">
                 My Heart Beats
               </h2>
-              <div className="h-[1.5px] w-32 bg-primary/30 mx-auto" />
+              <div className="h-[1.5px] w-24 bg-primary/30 mx-auto" />
             </header>
 
-            <div className="relative w-full sm:columns-2 lg:columns-4 gap-6">
+            <div className="relative w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {heartImages.map((img, idx) => {
-                const rotation = idx % 2 === 0 ? (idx % 4 + 3) : -(idx % 4 + 3);
-                const entryX = idx % 2 === 0 ? -50 : 50;
+                const rotation = idx % 2 === 0 ? (idx % 4 + 4) : -(idx % 4 + 4);
 
                 return (
                   <motion.div
                     key={img.id}
-                    initial={{ opacity: 0, x: entryX, rotate: rotation * 1.5, filter: 'blur(10px)' }}
-                    whileInView={{ opacity: 1, x: 0, rotate: rotation, filter: 'blur(0px)' }}
+                    initial={{ opacity: 0, y: 40, rotate: rotation * 1.5 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: rotation }}
                     viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 1, ease: "easeOut", delay: idx * 0.05 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
                     style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
-                    className="mb-8 break-inside-avoid bg-white p-1.5 pb-8 shadow-xl border-[0.5px] border-black/5 rounded-none animate-wiggle"
+                    className="relative bg-white p-2 pb-10 shadow-xl border-[0.5px] border-black/5 rounded-none animate-wiggle"
                     style={{ '--wiggle-rot': `${rotation}deg` } as any}
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-50">

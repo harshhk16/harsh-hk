@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* Soft Ice Blue/White */
+    --background: 210 40% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 199 89% 48%; /* Premium Light Blue */
+    --primary: 199 89% 48%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 199 89% 95%; /* Very light blue */
+    --secondary: 199 89% 95%;
     --secondary-foreground: 222 47% 11%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
@@ -35,29 +35,21 @@
     @apply bg-background text-foreground overflow-x-hidden selection:bg-primary/20 selection:text-primary antialiased;
     font-family: var(--font-body);
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline;
   }
 }
 
-/* Optimized Performance Classes with GPU Acceleration */
 .glass {
   @apply bg-white/40 backdrop-blur-md border border-white/40 shadow-lg;
   transform: translate3d(0,0,0);
-  backface-visibility: hidden;
-  perspective: 1000px;
 }
 
 .glass-nav {
   @apply bg-white/90 backdrop-blur-xl border border-white/50 shadow-[0_4px_24px_rgba(0,0,0,0.05)];
   transform: translate3d(0,0,0);
-}
-
-.polaroid {
-  @apply bg-white p-1.5 pb-6 shadow-[0_8px_20px_rgba(0,0,0,0.05)] transition-all duration-300 rounded-none border-[0.5px] border-black/5;
-  transform: translate3d(0,0,0);
-  will-change: transform;
 }
 
 .neon-text-blue {
@@ -72,37 +64,29 @@
   scrollbar-width: none;
 }
 
-@keyframes float {
-  0%, 100% { transform: translate3d(0,0,0) rotate(0deg); }
-  50% { transform: translate3d(0,-8px,0) rotate(0.5deg); }
+@keyframes float-up-gpu {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translate3d(0, -110vh, 0) rotate(360deg); opacity: 0; }
 }
 
-.animate-float {
-  animation: float 10s ease-in-out infinite;
-  will-change: transform;
+.animate-float-up {
+  animation: float-up-gpu 20s linear infinite;
+  will-change: transform, opacity;
 }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 6s ease-in-out infinite;
-}
-
-.bg-spiritual-fog {
-  background: radial-gradient(circle at center, rgba(13, 148, 255, 0.03) 0%, transparent 70%);
-  transform: translate3d(0,0,0);
-}
-
-/* GPU Accelerated Wiggle */
-@keyframes wiggle {
+@keyframes wiggle-gpu {
   0%, 100% { transform: translate3d(0,0,0) rotate(var(--wiggle-rot, 2deg)); }
   50% { transform: translate3d(0,-4px,0) rotate(calc(var(--wiggle-rot, 2deg) * -1)); }
 }
 
 .animate-wiggle {
-  animation: wiggle 5s ease-in-out infinite;
+  animation: wiggle-gpu 6s ease-in-out infinite;
   will-change: transform;
+}
+
+.bg-spiritual-fog {
+  background: radial-gradient(circle at center, rgba(13, 148, 255, 0.03) 0%, transparent 70%);
+  transform: translate3d(0,0,0);
 }

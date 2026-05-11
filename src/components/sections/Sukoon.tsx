@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -19,7 +18,7 @@ const images = [
   "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510738/AdobeStock_1548103247_madyjd.jpg"
 ];
 
-const repeatedImages = [
+const collageImages = [
   "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495702/AdobeStock_1296039578_zzkazm.jpg",
   "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495709/AdobeStock_1879634673_ft91f1.jpg",
   "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495707/AdobeStock_1423460327_ljfo2e.jpg",
@@ -29,15 +28,15 @@ const repeatedImages = [
 
 export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   const GalleryItem = ({ src, fullWidth = false, idx = 0 }: { src: string, fullWidth?: boolean, idx?: number }) => (
-    <div className={cn("p-3 mb-4", fullWidth ? "w-full" : "w-1/2")}>
+    <div className={cn("p-2 mb-4 w-full", !fullWidth && "sm:w-1/2")}>
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 1.2, ease: "easeOut", delay: idx * 0.1 }}
+        transition={{ duration: 1, ease: "easeOut" }}
         style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
         className={cn(
-          "relative bg-white shadow-xl overflow-hidden rounded-[2.5rem] border-[0.5px] border-black/5 group",
+          "relative bg-white shadow-xl overflow-hidden rounded-2xl border-[0.5px] border-black/5 group",
           fullWidth ? "aspect-[16/10]" : "aspect-[4/5]"
         )}
       >
@@ -47,7 +46,6 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           sizes="(max-width: 768px) 100vw, 50vw" 
           loading="lazy" 
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </motion.div>
     </div>
   );
@@ -69,63 +67,62 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.5 }}
-        className="glass relative px-12 py-12 md:px-24 md:py-20 rounded-[4rem] border-primary/20 shadow-2xl mb-32 text-center max-w-[800px] w-full"
+        className="glass relative px-8 py-10 md:px-24 md:py-20 rounded-[3rem] border-primary/20 shadow-2xl mb-24 text-center max-w-[800px] w-full"
       >
-        <h2 className="font-headline text-6xl md:text-9xl text-black font-bold neon-text-blue leading-none mb-6">
+        <h2 className="font-headline text-5xl md:text-9xl text-black font-bold neon-text-blue leading-tight mb-4">
           Maa Kali
         </h2>
-        <div className="text-[12px] md:text-sm text-primary/70 uppercase tracking-[1em] font-bold">Divine Serenity</div>
+        <div className="text-[10px] md:text-sm text-primary/70 uppercase tracking-[0.8em] font-bold">Divine Serenity</div>
       </motion.div>
 
-      {/* Top Gallery */}
-      <div className="w-full flex flex-wrap mb-40">
+      {/* Premium Gallery - Slightly Rounded */}
+      <div className="w-full flex flex-wrap mb-32">
         <GalleryItem src={images[0]} fullWidth idx={0} />
         <GalleryItem src={images[1]} idx={1} />
         <GalleryItem src={images[2]} idx={2} />
         <GalleryItem src={images[5]} fullWidth idx={3} />
         <GalleryItem src={images[7]} idx={4} />
-        <GalleryItem src={images[8]} idx={5} />
       </div>
 
-      {/* Centerpiece Text */}
-      <div className="w-full relative py-32 mb-40">
+      {/* Optimized Sukoon Centerpiece */}
+      <div className="w-full relative py-20 mb-32">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center"
         >
-          <h3 className="font-headline text-8xl md:text-[15rem] text-black font-bold tracking-tighter neon-text-blue uppercase animate-float">
+          <h3 className="font-headline text-6xl md:text-[12rem] text-black font-bold tracking-tighter neon-text-blue uppercase">
             Sukoon
           </h3>
-          <div className="h-[2px] w-40 bg-primary/40 mx-auto mt-12" />
+          <div className="h-[1.5px] w-24 bg-primary/40 mx-auto mt-8" />
         </motion.div>
       </div>
 
-      {/* Bottom Scattered Collage */}
-      <div className="relative w-full flex flex-col gap-16 items-center sm:block sm:columns-2 lg:columns-3 px-2">
-        {repeatedImages.map((src, idx) => {
+      {/* Fixed Repeated Collage - Visible and Tight */}
+      <div className="relative w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-2">
+        {collageImages.map((src, idx) => {
           const rotation = idx % 2 === 0 ? (idx % 3 + 4) : -(idx % 3 + 4);
-          const entryX = idx % 2 === 0 ? -40 : 40;
-          const entryY = 30;
 
           return (
             <motion.div
-              key={`repeat-${idx}`}
-              initial={{ opacity: 0, x: entryX, y: entryY, rotate: rotation * 2, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, x: 0, y: 0, rotate: rotation, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, ease: "easeOut", delay: idx * 0.1 }}
+              key={`collage-${idx}`}
+              initial={{ opacity: 0, y: 30, rotate: rotation * 1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: rotation }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
-              className="mb-16 break-inside-avoid relative group"
+              className="relative group w-full"
             >
-              <div className="bg-white p-1.5 pb-12 shadow-[0_15px_45px_rgba(0,0,0,0.12)] border-[0.5px] border-black/5 rounded-none animate-wiggle" style={{ '--wiggle-rot': `${rotation}deg` } as any}>
+              <div 
+                className="bg-white p-2 pb-14 shadow-2xl border-[0.5px] border-black/5 rounded-none animate-wiggle" 
+                style={{ '--wiggle-rot': `${rotation}deg` } as any}
+              >
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-50">
                   <Image 
                     src={src} alt="" fill 
-                    className="object-cover transition-transform duration-1000 group-hover:scale-110" 
+                    className="object-cover" 
                     sizes="(max-width: 768px) 100vw, 33vw" 
-                    loading="lazy" 
                   />
                 </div>
               </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -19,38 +18,38 @@ export default function HomeSection() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
-        className="glass relative px-8 py-10 md:px-16 md:py-14 rounded-[2.5rem] border-primary/10 shadow-xl mb-24 max-w-3xl w-full text-center overflow-hidden"
+        className="glass relative px-6 py-10 md:px-16 md:py-14 rounded-[2.5rem] border-primary/10 shadow-xl mb-16 max-w-3xl w-full text-center overflow-hidden"
       >
         <div className="relative z-10">
-          <motion.h1 className="font-headline text-5xl md:text-8xl text-black mb-6 font-bold">
+          <motion.h1 className="font-headline text-5xl md:text-8xl text-black mb-4 font-bold">
             Rashmi Priya
           </motion.h1>
-          <div className="h-[1px] w-24 bg-primary/20 mx-auto mb-8" />
-          <motion.p className="font-body text-black/60 text-lg md:text-2xl italic tracking-wide font-medium">
+          <div className="h-[1px] w-20 bg-primary/20 mx-auto mb-6" />
+          <motion.p className="font-body text-black/60 text-lg md:text-2xl italic tracking-wide font-medium leading-relaxed">
             "You are the peace my heart was always searching for"
           </motion.p>
         </div>
       </motion.div>
 
-      {/* Scattered Polaroid Collage */}
-      <div className="relative w-full flex flex-col gap-12 sm:gap-4 items-center sm:block sm:columns-2 lg:columns-3">
+      {/* Scattern Polaroid Collage - Optimized for Mobile Scale */}
+      <div className="relative w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {homeImages.map((img, idx) => {
-          const rotation = idx % 2 === 0 ? (idx % 3 + 2) : -(idx % 3 + 2);
-          const xOffset = idx % 2 === 0 ? 10 : -10;
-          const entryDir = idx % 3 === 0 ? -40 : (idx % 3 === 1 ? 40 : 0);
-          const entryY = idx % 3 === 2 ? 40 : 0;
+          const rotation = idx % 2 === 0 ? (idx % 3 + 3) : -(idx % 3 + 3);
 
           return (
             <motion.div
               key={img.id}
-              initial={{ opacity: 0, x: entryDir, y: entryY, rotate: rotation * 2 }}
-              whileInView={{ opacity: 1, x: 0, y: 0, rotate: rotation }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="mb-12 break-inside-avoid relative group"
+              initial={{ opacity: 0, y: 30, rotate: rotation * 1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: rotation }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="relative group w-full"
               style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
             >
-              <div className="bg-white p-1.5 pb-10 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-[0.5px] border-black/5 rounded-none animate-wiggle" style={{ '--wiggle-rot': `${rotation}deg` } as any}>
+              <div 
+                className="bg-white p-2 pb-12 shadow-[0_12px_40px_rgba(0,0,0,0.12)] border-[0.5px] border-black/5 rounded-none animate-wiggle" 
+                style={{ '--wiggle-rot': `${rotation}deg` } as any}
+              >
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-50">
                   <Image
                     src={img.imageUrl}
@@ -62,7 +61,7 @@ export default function HomeSection() {
                   />
                 </div>
                 <div className="mt-4 text-center">
-                  <p className="font-body text-black/40 text-[10px] tracking-[0.2em] uppercase italic">
+                  <p className="font-body text-black/40 text-[11px] tracking-[0.25em] uppercase italic font-bold">
                     {captions[idx % captions.length]}
                   </p>
                 </div>

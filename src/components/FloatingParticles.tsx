@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState, memo } from 'react';
@@ -10,26 +9,39 @@ interface Particle {
   size: number;
   duration: number;
   delay: number;
-  opacity: number;
 }
 
-export const FloatingParticles = memo(function FloatingParticles() {
+interface FloatingParticlesProps {
+  density?: 'normal' | 'high';
+  active?: boolean;
+}
+
+export const FloatingParticles = memo(function FloatingParticles({ 
+  density = 'normal',
+  active = true 
+}: FloatingParticlesProps) {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    // Highly optimized particle count for mobile stability
-    const newParticles: Particle[] = Array.from({ length: 6 }).map((_, i) => ({
+    if (!active) {
+      setParticles([]);
+      return;
+    }
+
+    const count = density === 'high' ? 15 : 6;
+    const newParticles: Particle[] = Array.from({ length: count }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 5 + 3,
-      duration: Math.random() * 10 + 15,
-      delay: Math.random() * -20,
-      opacity: Math.random() * 0.1 + 0.05,
+      size: Math.random() * 6 + 4,
+      duration: Math.random() * 15 + 15,
+      delay: Math.random() * -30,
     }));
     setParticles(newParticles);
     
     return () => setParticles([]);
-  }, []);
+  }, [density, active]);
+
+  if (!active) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none z-10 overflow-hidden">
@@ -40,28 +52,17 @@ export const FloatingParticles = memo(function FloatingParticles() {
           style={{
             left: `${p.x}%`,
             bottom: '-10%',
-            opacity: p.opacity,
-            animation: `float-up-optimized ${p.duration}s linear infinite ${p.delay}s`,
-            willChange: 'transform',
+            animation: `float-up-gpu ${p.duration}s linear infinite ${p.delay}s`,
+            willChange: 'transform, opacity',
             transform: 'translate3d(0,0,0)'
           }}
         >
           <Heart 
             size={p.size} 
-            className="text-primary/30 fill-primary/10" 
+            className="text-primary/20 fill-primary/5" 
           />
         </div>
       ))}
-      <style jsx>{`
-        @keyframes float-up-optimized {
-          0% {
-            transform: translate3d(0, 0, 0) rotate(0deg);
-          }
-          100% {
-            transform: translate3d(0, -115vh, 0) rotate(360deg);
-          }
-        }
-      `}</style>
     </div>
   );
 });
