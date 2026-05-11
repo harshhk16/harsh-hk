@@ -1,10 +1,9 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, Music } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Play, Pause } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const images = [
@@ -19,7 +18,6 @@ const images = [
 export default function SukoonSection() {
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Stop music when component unmounts
   useEffect(() => {
     return () => setIsPlaying(false);
   }, []);
@@ -39,9 +37,9 @@ export default function SukoonSection() {
 
       {/* Music Play Icon */}
       <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        className="fixed top-24 right-8 z-[40]"
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="fixed top-24 right-6 z-[40]"
       >
         <motion.button
           onClick={() => setIsPlaying(!isPlaying)}
@@ -51,7 +49,7 @@ export default function SukoonSection() {
           transition={{ y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
           className={cn(
             "w-14 h-14 rounded-full flex items-center justify-center glass border-white/60 shadow-xl transition-all duration-500",
-            isPlaying ? "bg-primary/20 text-primary" : "bg-white/80 text-black"
+            isPlaying ? "bg-primary/20 text-primary" : "bg-white/90 text-black"
           )}
         >
           {isPlaying ? (
@@ -82,7 +80,7 @@ export default function SukoonSection() {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-12 py-8 rounded-[2.5rem] border-primary/20 shadow-2xl mb-20 text-center max-w-sm w-full"
+        className="glass relative px-12 py-8 rounded-[2.5rem] border-primary/20 shadow-2xl mb-16 text-center max-w-sm w-full"
       >
         <div className="relative z-10">
           <h2 className="font-headline text-4xl md:text-5xl text-black font-bold tracking-tight drop-shadow-[0_0_15px_rgba(13,148,255,0.2)]">
@@ -96,16 +94,15 @@ export default function SukoonSection() {
             Divine Serenity
           </motion.div>
         </div>
-        {/* Soft Aura Glow */}
         <div className="absolute inset-0 bg-primary/5 rounded-[2.5rem] blur-xl -z-10" />
       </motion.div>
 
-      {/* Divine Gallery Layout */}
-      <div className="w-full space-y-12">
+      {/* Divine Gallery Layout - Mobile Optimized */}
+      <div className="w-full space-y-8 md:space-y-12">
         
         {/* IMAGE 1 - Full Width */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           animate={{ y: [0, -10, 0] }}
@@ -113,7 +110,7 @@ export default function SukoonSection() {
             y: { repeat: Infinity, duration: 7, ease: "easeInOut" },
             default: { duration: 1.2 }
           }}
-          className="relative aspect-[16/9] w-full group overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl"
+          className="relative aspect-[16/9] w-full group overflow-hidden rounded-[2rem] border-4 border-white shadow-xl shadow-primary/5"
         >
           <Image
             src={images[0]}
@@ -121,15 +118,16 @@ export default function SukoonSection() {
             fill
             className="object-cover transition-transform duration-1000 group-hover:scale-105"
           />
-          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.05)]" />
+          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.05)] pointer-events-none" />
+          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
         </motion.div>
 
-        {/* IMAGE 2 + IMAGE 3 - Side by Side */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* IMAGE 2 + IMAGE 3 - Side by Side on Mobile */}
+        <div className="grid grid-cols-2 gap-4 md:gap-8">
           {[images[1], images[2]].map((src, idx) => (
             <motion.div
               key={src}
-              initial={{ opacity: 0, x: idx === 0 ? -40 : 40 }}
+              initial={{ opacity: 0, x: idx === 0 ? -30 : 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               animate={{ y: [0, idx % 2 === 0 ? 8 : -8, 0] }}
@@ -137,8 +135,8 @@ export default function SukoonSection() {
                 y: { repeat: Infinity, duration: 6 + idx, ease: "easeInOut" },
                 default: { duration: 1.2 }
               }}
-              whileHover={{ scale: 1.03 }}
-              className="relative aspect-square rounded-[2rem] overflow-hidden border-4 border-white shadow-xl group"
+              whileHover={{ scale: 1.05, zIndex: 10 }}
+              className="relative aspect-square rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border-2 md:border-4 border-white shadow-lg group"
             >
               <Image
                 src={src}
@@ -146,16 +144,17 @@ export default function SukoonSection() {
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-110"
               />
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             </motion.div>
           ))}
         </div>
 
-        {/* IMAGE 4 + IMAGE 5 - Side by Side */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* IMAGE 4 + IMAGE 5 - Side by Side on Mobile */}
+        <div className="grid grid-cols-2 gap-4 md:gap-8">
           {[images[3], images[4]].map((src, idx) => (
             <motion.div
               key={src}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               animate={{ y: [0, idx % 2 === 0 ? -8 : 8, 0] }}
@@ -163,8 +162,8 @@ export default function SukoonSection() {
                 y: { repeat: Infinity, duration: 5 + idx, ease: "easeInOut" },
                 default: { duration: 1.2 }
               }}
-              whileHover={{ scale: 1.03 }}
-              className="relative aspect-square rounded-[2rem] overflow-hidden border-4 border-white shadow-xl group"
+              whileHover={{ scale: 1.05, zIndex: 10 }}
+              className="relative aspect-square rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border-2 md:border-4 border-white shadow-lg group"
             >
               <Image
                 src={src}
@@ -172,13 +171,14 @@ export default function SukoonSection() {
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-110"
               />
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             </motion.div>
           ))}
         </div>
 
         {/* IMAGE 6 - Full Width */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           animate={{ y: [0, 10, 0] }}
@@ -186,7 +186,7 @@ export default function SukoonSection() {
             y: { repeat: Infinity, duration: 8, ease: "easeInOut" },
             default: { duration: 1.2 }
           }}
-          className="relative aspect-[16/9] w-full group overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl"
+          className="relative aspect-[16/9] w-full group overflow-hidden rounded-[2rem] border-4 border-white shadow-xl shadow-primary/5"
         >
           <Image
             src={images[5]}
@@ -194,7 +194,8 @@ export default function SukoonSection() {
             fill
             className="object-cover transition-transform duration-1000 group-hover:scale-105"
           />
-          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.05)]" />
+          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.05)] pointer-events-none" />
+          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
         </motion.div>
 
       </div>
