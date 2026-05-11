@@ -64,20 +64,20 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Divine Header - Big & Majestic */}
+      {/* Divine Header */}
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.5 }}
         className="glass relative px-12 py-12 md:px-24 md:py-20 rounded-[4rem] border-primary/20 shadow-2xl mb-32 text-center max-w-[800px] w-full"
       >
-        <h2 className="font-headline text-6xl md:text-[10rem] text-black font-bold neon-text-blue leading-none mb-6">
+        <h2 className="font-headline text-6xl md:text-9xl text-black font-bold neon-text-blue leading-none mb-6">
           Maa Kali
         </h2>
         <div className="text-[12px] md:text-sm text-primary/70 uppercase tracking-[1em] font-bold">Divine Serenity</div>
       </motion.div>
 
-      {/* Top Gallery - Clean & Premium Rounded */}
+      {/* Top Gallery */}
       <div className="w-full flex flex-wrap mb-40">
         <GalleryItem src={images[0]} fullWidth idx={0} />
         <GalleryItem src={images[1]} idx={1} />
@@ -87,7 +87,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         <GalleryItem src={images[8]} idx={5} />
       </div>
 
-      {/* Centerpiece Text - Big Bold Black with Blue Glow */}
+      {/* Centerpiece Text */}
       <div className="w-full relative py-32 mb-40">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -102,7 +102,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </motion.div>
       </div>
 
-      {/* Bottom Repeated Collage - Sharp Scattered Polaroid */}
+      {/* Bottom Scattered Collage */}
       <div className="relative w-full flex flex-col gap-16 items-center sm:block sm:columns-2 lg:columns-3 px-2">
         {repeatedImages.map((src, idx) => {
           const rotation = idx % 2 === 0 ? (idx % 3 + 4) : -(idx % 3 + 4);

@@ -59,7 +59,6 @@ export default function HomeSection() {
                     className="object-cover transition-transform duration-1000 group-hover:scale-110"
                     sizes="(max-width: 768px) 100vw, 33vw"
                     priority={idx < 2}
-                    loading={idx < 2 ? "eager" : "lazy"}
                   />
                 </div>
                 <div className="mt-4 text-center">

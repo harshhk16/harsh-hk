@@ -151,7 +151,6 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                         fill
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, 25vw"
-                        loading="lazy"
                       />
                     </div>
                   </motion.div>
