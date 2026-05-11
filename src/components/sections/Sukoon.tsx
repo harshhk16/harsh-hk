@@ -4,7 +4,6 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Play, Pause, ArrowDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const images = [
@@ -20,6 +19,14 @@ const images = [
   "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510738/AdobeStock_1548103247_madyjd.jpg"
 ];
 
+const collageImages = [
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495702/AdobeStock_1296039578_zzkazm.jpg",
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495709/AdobeStock_1879634673_ft91f1.jpg",
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495707/AdobeStock_1423460327_ljfo2e.jpg",
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495703/AdobeStock_1423459798_ztdhtx.jpg",
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510740/AdobeStock_1800893720_cxprr0.jpg"
+];
+
 interface AnimationConfig {
   entryX: number;
   entryY: number;
@@ -31,11 +38,12 @@ interface AnimationConfig {
 }
 
 export default function SukoonSection({ isActive }: { isActive?: boolean }) {
-  const [isPlaying, setIsPlaying] = useState(true);
   const [configs, setConfigs] = useState<AnimationConfig[]>([]);
 
   useEffect(() => {
-    const newConfigs = images.map((_, i) => {
+    // Generate unique configs for all images (upper + collage)
+    const allImgsCount = images.length + collageImages.length;
+    const newConfigs = Array.from({ length: allImgsCount }).map((_, i) => {
       const directions = [
         { x: -150, y: 0, rotate: -25 },
         { x: 150, y: 0, rotate: 25 },
@@ -49,18 +57,12 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         entryRotate: selectedDir.rotate,
         wiggleDuration: 4 + Math.random() * 4,
         wiggleDelay: Math.random() * -8,
-        collageRotate: (Math.random() - 0.5) * 12, // Reduced for a more aligned Pinterest feel
+        collageRotate: (Math.random() - 0.5) * 12,
         collageDelay: Math.random() * 0.3
       };
     });
     setConfigs(newConfigs);
-    
-    if (isActive) {
-      setIsPlaying(true);
-    } else {
-      setIsPlaying(false);
-    }
-  }, [isActive]);
+  }, []);
 
   const AnimatedImage = ({ src, index, fullWidth = false, isCollage = false }: { src: string, index: number, fullWidth?: boolean, isCollage?: boolean }) => {
     const config = configs[index];
@@ -117,7 +119,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
               className={cn(
                 "relative group bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-700",
                 isCollage 
-                  ? "rounded-none border-[0.5px] border-white p-0.5" // Sharp corners and thin white border
+                  ? "rounded-none border-[0.5px] border-white p-0.5"
                   : "rounded-[1.8rem] border-[0.5px] border-white/60 aspect-square w-full",
                 fullWidth && !isCollage ? "aspect-[16/10] w-full" : ""
               )}
@@ -143,7 +145,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
 
   return (
     <div className="flex flex-col items-center max-w-6xl mx-auto px-1 md:px-6 pb-48 overflow-x-hidden">
-      {isPlaying && isActive && (
+      {isActive && (
         <div className="hidden">
           <iframe 
             width="1" height="1" 
@@ -153,30 +155,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Floating Header UI */}
-      <div className="fixed top-24 right-6 z-[40] flex flex-col items-center gap-4">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="text-primary"
-        >
-          <ArrowDown size={55} strokeWidth={3} className="drop-shadow-[0_0_15px_rgba(13,148,255,0.6)]" />
-        </motion.div>
-
-        <motion.button
-          onClick={() => setIsPlaying(!isPlaying)}
-          whileHover={{ scale: 1.15 }}
-          whileTap={{ scale: 0.9 }}
-          className={cn(
-            "w-32 h-32 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
-            isPlaying ? "bg-primary/20 text-primary animate-pulse" : "bg-white/95 text-black"
-          )}
-        >
-          {isPlaying ? <Pause size={64} fill="currentColor" /> : <Play size={64} fill="currentColor" className="ml-1" />}
-        </motion.button>
-      </div>
-
+      {/* Top Header - Maa Kali */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ 
@@ -189,16 +168,16 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-8 py-6 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[280px] w-full"
+        className="glass relative px-6 py-4 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[240px] w-full"
       >
         <div className="absolute inset-0 bg-primary/5 blur-3xl rounded-[3rem] -z-10" />
-        <h2 className="font-headline text-4xl md:text-5xl text-black font-bold tracking-tight neon-text-blue leading-tight">
+        <h2 className="font-headline text-3xl md:text-4xl text-black font-bold tracking-tight neon-text-blue leading-tight">
           Maa Kali
         </h2>
-        <div className="text-[10px] text-primary/60 uppercase tracking-[0.4em] mt-2 font-bold font-body">Divine Serenity</div>
+        <div className="text-[9px] text-primary/60 uppercase tracking-[0.4em] mt-2 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Primary Immersive Gallery (Top Section) */}
+      {/* Primary Immersive Gallery (Top Section) - Remains EXACTLY SAME */}
       <div className="w-full space-y-0.5 px-0.5 mb-24">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         <div className="grid grid-cols-2 gap-0.5">
@@ -224,30 +203,26 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          animate={{ y: [0, -8, 0] }}
+          transition={{ 
+            y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
+            default: { duration: 1.2 }
+          }}
+          className="text-center mb-16 relative"
         >
           <div className="h-[1px] w-48 bg-primary/30 mx-auto mb-8" />
-          <h3 className="font-headline text-3xl md:text-5xl text-black/60 italic tracking-widest uppercase">
-            Memory Wall
+          <h3 className="font-headline text-5xl md:text-8xl text-black font-bold tracking-tighter neon-text-blue uppercase">
+            Sukoon
           </h3>
         </motion.div>
 
-        {/* Tight, immersive collage layout */}
-        <div className="columns-2 md:columns-3 lg:columns-3 gap-0.5 w-full px-0.5 overflow-visible">
-          {images.map((src, idx) => (
+        {/* Tight, immersive collage layout with specified images */}
+        <div className="columns-2 md:columns-3 gap-0.5 w-full px-0.5 overflow-visible">
+          {collageImages.map((src, idx) => (
             <AnimatedImage 
               key={`collage-${idx}`} 
               src={src} 
-              index={idx} 
-              isCollage 
-            />
-          ))}
-          {/* Duplicating for even more density if needed, or just staying with the 10 core images */}
-          {images.slice(0, 4).map((src, idx) => (
-            <AnimatedImage 
-              key={`collage-extra-${idx}`} 
-              src={src} 
-              index={idx} 
+              index={images.length + idx} 
               isCollage 
             />
           ))}
