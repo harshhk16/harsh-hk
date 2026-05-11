@@ -28,16 +28,16 @@ export const FloatingParticles = memo(function FloatingParticles({
       return;
     }
 
-    let count = 8;
-    if (density === 'high') count = 20;
-    if (density === 'ultra') count = 45;
+    let count = 15;
+    if (density === 'high') count = 45;
+    if (density === 'ultra') count = 120; // Massive heart count for My Heart tab
 
     const newParticles: Particle[] = Array.from({ length: count }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * (density === 'ultra' ? 12 : 8) + 4,
-      duration: Math.random() * 15 + 15,
-      delay: Math.random() * -30,
+      size: Math.random() * (density === 'ultra' ? 24 : 16) + 12, // Larger hearts
+      duration: Math.random() * 20 + 15,
+      delay: Math.random() * -40,
     }));
     setParticles(newParticles);
     
@@ -54,7 +54,7 @@ export const FloatingParticles = memo(function FloatingParticles({
           className="absolute"
           style={{
             left: `${p.x}%`,
-            bottom: '-10%',
+            bottom: '-15%',
             animation: `float-up-gpu ${p.duration}s linear infinite ${p.delay}s`,
             willChange: 'transform, opacity',
             transform: 'translate3d(0,0,0)'
@@ -62,7 +62,7 @@ export const FloatingParticles = memo(function FloatingParticles({
         >
           <Heart 
             size={p.size} 
-            className="text-primary/30 fill-primary/10 drop-shadow-[0_0_8px_rgba(13,148,255,0.3)]" 
+            className="text-primary/50 fill-primary/20 drop-shadow-[0_0_12px_rgba(13,148,255,0.4)]" 
           />
         </div>
       ))}
