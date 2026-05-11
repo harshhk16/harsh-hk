@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Play, Pause, Heart, ArrowDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
@@ -69,6 +69,22 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
         </div>
       )}
 
+      {/* Animated Arrow Indicator */}
+      {!isPlaying && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: [0, 10, 0] }}
+          transition={{ 
+            opacity: { duration: 1 },
+            y: { repeat: Infinity, duration: 2, ease: "easeInOut" }
+          }}
+          className="relative z-20 mb-2 flex flex-col items-center"
+        >
+          <span className="text-[10px] uppercase tracking-[0.3em] text-black/40 font-bold mb-1">Play Song</span>
+          <ArrowDown size={18} className="text-primary" />
+        </motion.div>
+      )}
+
       {/* Top Floating Play Icon */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -94,43 +110,45 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
         <div className="absolute -inset-4 bg-primary/10 blur-2xl rounded-full -z-10 animate-pulse" />
       </motion.div>
 
-      {/* Main Image with Subtle Wiggle */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-lg"
-      >
+      {/* Main Image - PNG Optimized with Safe Spacing */}
+      <div className="relative z-10 w-full max-w-lg p-12 overflow-visible flex justify-center items-center">
         <motion.div
-          animate={{
-            rotate: [-1.2, 1.2, -1.2],
-            y: [-5, 5, -5],
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ 
+            opacity: 1, 
+            scale: 1,
+            rotate: [-1, 1, -1],
+            y: [-8, 8, -8]
           }}
-          transition={{
-            repeat: Infinity,
-            duration: 6,
-            ease: "easeInOut"
+          transition={{ 
+            opacity: { duration: 1.5 },
+            scale: { duration: 1.5 },
+            rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" },
+            y: { repeat: Infinity, duration: 10, ease: "easeInOut" }
           }}
-          className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] group"
+          className="relative w-full aspect-square"
+          style={{ 
+            filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.08))' 
+          }}
         >
           {mainImage && (
             <Image
               src={mainImage}
               alt="Only You"
               fill
-              className="object-cover transition-transform duration-[5s] group-hover:scale-105"
+              className="object-contain"
               priority
             />
           )}
         </motion.div>
-      </motion.div>
+      </div>
 
       {/* Emotional Footer Text */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 1 }}
-        className="mt-12 text-center relative z-10"
+        className="mt-8 text-center relative z-10"
       >
         <p className="font-body text-black/60 text-lg md:text-xl italic font-medium tracking-wide">
           "In every lifetime, it will always be you."
