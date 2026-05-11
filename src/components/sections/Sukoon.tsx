@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Play, Pause } from 'lucide-react';
+import { Play, Pause, ArrowDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const images = [
@@ -27,8 +27,8 @@ interface AnimationConfig {
   wiggleDelay: number;
 }
 
-export default function SukoonSection() {
-  const [isPlaying, setIsPlaying] = useState(false);
+export default function SukoonSection({ isActive }: { isActive?: boolean }) {
+  const [isPlaying, setIsPlaying] = useState(true); // Default to true for autoplay requirement
   const [configs, setConfigs] = useState<AnimationConfig[]>([]);
 
   useEffect(() => {
@@ -49,7 +49,6 @@ export default function SukoonSection() {
       };
     });
     setConfigs(newConfigs);
-    return () => setIsPlaying(false);
   }, []);
 
   const AnimatedImage = ({ src, index, fullWidth = false }: { src: string, index: number, fullWidth?: boolean }) => {
@@ -57,7 +56,7 @@ export default function SukoonSection() {
     if (!config) return null;
 
     return (
-      <div className="p-0.5 overflow-visible mb-1">
+      <div className="p-1 overflow-visible mb-1">
         <motion.div
           initial={{ 
             opacity: 0, 
@@ -81,7 +80,7 @@ export default function SukoonSection() {
           }}
           className="relative"
         >
-          <div className="p-1 overflow-visible">
+          <div className="p-3 overflow-visible">
             <motion.div
               animate={{
                 rotate: [-1, 1, -1],
@@ -122,36 +121,42 @@ export default function SukoonSection() {
 
   return (
     <div className="flex flex-col items-center max-w-5xl mx-auto px-1 md:px-6 pb-32 overflow-x-hidden">
+      {/* Hidden Audio via YouTube IFrame - Start directly from 1:07 */}
       {isPlaying && (
         <div className="hidden">
           <iframe 
             width="1" height="1" 
-            src="https://www.youtube.com/embed/M7Jdl_v2b-Y?autoplay=1" 
+            src="https://www.youtube.com/embed/K4eF6STcy2g?autoplay=1&start=67" 
             allow="autoplay"
           ></iframe>
         </div>
       )}
 
-      {/* Floating Music Controller - LARGER */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="fixed top-24 right-6 z-[40]"
-      >
+      {/* Floating Music Controller + Arrow Indicator */}
+      <div className="fixed top-24 right-6 z-[40] flex flex-col items-center gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="text-primary"
+        >
+          <ArrowDown size={32} strokeWidth={3} className="drop-shadow-[0_0_10px_rgba(13,148,255,0.5)]" />
+        </motion.div>
+
         <motion.button
           onClick={() => setIsPlaying(!isPlaying)}
           whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.9 }}
           className={cn(
-            "w-16 h-16 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
+            "w-20 h-20 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
             isPlaying ? "bg-primary/20 text-primary animate-pulse" : "bg-white/95 text-black"
           )}
         >
-          {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1" />}
+          {isPlaying ? <Pause size={36} fill="currentColor" /> : <Play size={36} fill="currentColor" className="ml-1" />}
         </motion.button>
-      </motion.div>
+      </div>
 
-      {/* Luxury Header Box - TEXT LARGER */}
+      {/* Luxury Header Box */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ 
@@ -164,13 +169,13 @@ export default function SukoonSection() {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-10 py-8 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[320px] w-full"
+        className="glass relative px-12 py-10 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[360px] w-full"
       >
         <div className="absolute inset-0 bg-primary/5 blur-2xl rounded-[2.5rem] -z-10" />
         <h2 className="font-headline text-5xl md:text-7xl text-black font-bold tracking-tight neon-text-blue">
           Maa Kali
         </h2>
-        <div className="text-[10px] text-primary/60 uppercase tracking-[0.5em] mt-4 font-bold font-body">Divine Serenity</div>
+        <div className="text-[11px] text-primary/60 uppercase tracking-[0.5em] mt-4 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
       {/* Gallery Layout - Optimized for Phone View */}

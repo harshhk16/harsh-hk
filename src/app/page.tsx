@@ -85,7 +85,7 @@ export default function SoulfulSerenade() {
         </SectionTransition>
 
         <SectionTransition isActive={activeTab === 'sukoon'}>
-          <SukoonSection />
+          <SukoonSection isActive={activeTab === 'sukoon'} />
         </SectionTransition>
 
         <SectionTransition isActive={activeTab === 'only_you'}>
