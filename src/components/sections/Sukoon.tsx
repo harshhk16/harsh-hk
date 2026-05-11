@@ -37,9 +37,9 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   useEffect(() => {
     const newConfigs = images.map((_, i) => {
       const directions = [
-        { x: -100, y: 0, rotate: -15 },
-        { x: 100, y: 0, rotate: 15 },
-        { x: 0, y: 100, rotate: 0 },
+        { x: -150, y: 0, rotate: -25 },
+        { x: 150, y: 0, rotate: 25 },
+        { x: 0, y: 150, rotate: 0 },
       ];
       const selectedDir = directions[i % directions.length];
       
@@ -49,8 +49,8 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         entryRotate: selectedDir.rotate,
         wiggleDuration: 4 + Math.random() * 4,
         wiggleDelay: Math.random() * -8,
-        collageRotate: (Math.random() - 0.5) * 22,
-        collageDelay: Math.random() * 0.4
+        collageRotate: (Math.random() - 0.5) * 12, // Reduced for a more aligned Pinterest feel
+        collageDelay: Math.random() * 0.3
       };
     });
     setConfigs(newConfigs);
@@ -67,7 +67,10 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
     if (!config) return null;
 
     return (
-      <div className={cn("overflow-visible", isCollage ? "mb-2 break-inside-avoid p-1" : "p-0.5 mb-0.5")}>
+      <div className={cn(
+        "overflow-visible transition-all duration-500", 
+        isCollage ? "mb-1 break-inside-avoid p-0.5" : "p-0.5 mb-0.5"
+      )}>
         <motion.div
           initial={{ 
             opacity: 0, 
@@ -83,7 +86,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
             rotate: isCollage ? config.collageRotate : 0,
             filter: 'blur(0px) brightness(1)'
           }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ 
             duration: 2.2, 
             ease: [0.22, 1, 0.36, 1],
@@ -91,13 +94,13 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           }}
           className="relative"
         >
-          <div className="p-1.5 overflow-visible">
+          <div className="p-1 overflow-visible">
             <motion.div
               animate={{
                 rotate: isCollage 
-                  ? [config.collageRotate - 1, config.collageRotate + 1, config.collageRotate - 1] 
-                  : [-0.8, 0.8, -0.8],
-                y: isCollage ? [-5, 5, -5] : [-3, 3, -3],
+                  ? [config.collageRotate - 0.8, config.collageRotate + 0.8, config.collageRotate - 0.8] 
+                  : [-0.6, 0.6, -0.6],
+                y: isCollage ? [-4, 4, -4] : [-3, 3, -3],
               }}
               transition={{
                 repeat: Infinity,
@@ -106,15 +109,15 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
                 delay: config.wiggleDelay
               }}
               whileHover={{ 
-                scale: 1.05,
+                scale: 1.04,
                 rotate: isCollage ? config.collageRotate : 0,
-                filter: 'drop-shadow(0 0 25px rgba(13,148,255,0.3))',
+                filter: 'drop-shadow(0 0 30px rgba(13,148,255,0.4))',
                 zIndex: 50
               }}
               className={cn(
-                "relative group bg-white shadow-xl transition-all duration-700",
+                "relative group bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-700",
                 isCollage 
-                  ? "rounded-none border-[0.3px] border-white/80 p-0.5 pb-8"
+                  ? "rounded-none border-[0.5px] border-white p-0.5" // Sharp corners and thin white border
                   : "rounded-[1.8rem] border-[0.5px] border-white/60 aspect-square w-full",
                 fullWidth && !isCollage ? "aspect-[16/10] w-full" : ""
               )}
@@ -127,7 +130,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
                   src={src}
                   alt={`Sukoon Memory ${index + 1}`}
                   fill
-                  className="object-cover transition-transform duration-[3s] group-hover:scale-110"
+                  className="object-cover transition-transform duration-[4s] group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
               </div>
@@ -150,6 +153,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
+      {/* Floating Header UI */}
       <div className="fixed top-24 right-6 z-[40] flex flex-col items-center gap-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -185,15 +189,16 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-8 py-6 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[340px] w-full"
+        className="glass relative px-8 py-6 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[280px] w-full"
       >
         <div className="absolute inset-0 bg-primary/5 blur-3xl rounded-[3rem] -z-10" />
-        <h2 className="font-headline text-5xl md:text-7xl text-black font-bold tracking-tight neon-text-blue leading-tight">
+        <h2 className="font-headline text-4xl md:text-5xl text-black font-bold tracking-tight neon-text-blue leading-tight">
           Maa Kali
         </h2>
-        <div className="text-[12px] text-primary/60 uppercase tracking-[0.5em] mt-3 font-bold font-body">Divine Serenity</div>
+        <div className="text-[10px] text-primary/60 uppercase tracking-[0.4em] mt-2 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
+      {/* Primary Immersive Gallery (Top Section) */}
       <div className="w-full space-y-0.5 px-0.5 mb-24">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         <div className="grid grid-cols-2 gap-0.5">
@@ -213,6 +218,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         <AnimatedImage src={images[9]} index={9} fullWidth />
       </div>
 
+      {/* Repeated Aesthetic Polaroid Collage (Bottom Section) */}
       <div className="w-full mt-32">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -222,14 +228,24 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         >
           <div className="h-[1px] w-48 bg-primary/30 mx-auto mb-8" />
           <h3 className="font-headline text-3xl md:text-5xl text-black/60 italic tracking-widest uppercase">
-            Memories of Peace
+            Memory Wall
           </h3>
         </motion.div>
 
-        <div className="columns-2 md:columns-3 lg:columns-3 gap-1 w-full px-1 overflow-visible">
+        {/* Tight, immersive collage layout */}
+        <div className="columns-2 md:columns-3 lg:columns-3 gap-0.5 w-full px-0.5 overflow-visible">
           {images.map((src, idx) => (
             <AnimatedImage 
               key={`collage-${idx}`} 
+              src={src} 
+              index={idx} 
+              isCollage 
+            />
+          ))}
+          {/* Duplicating for even more density if needed, or just staying with the 10 core images */}
+          {images.slice(0, 4).map((src, idx) => (
+            <AnimatedImage 
+              key={`collage-extra-${idx}`} 
               src={src} 
               index={idx} 
               isCollage 
