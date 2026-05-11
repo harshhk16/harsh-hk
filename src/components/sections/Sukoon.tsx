@@ -62,31 +62,31 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   };
 
   const PolaroidFrame = ({ src, index }: { src: string, index: number }) => {
-    // Specific scattered offsets to create the overlapping scrapbook look from reference
-    const scatterOffsets = [
-      { x: '10%', y: '0', rotate: 6, zIndex: 10, entryDir: 'right' },  // Top Right
-      { x: '-15%', y: '-40px', rotate: -8, zIndex: 20, entryDir: 'left' }, // Mid Left
-      { x: '12%', y: '-80px', rotate: 5, zIndex: 15, entryDir: 'right' }, // Mid Right
-      { x: '-10%', y: '-120px', rotate: -10, zIndex: 25, entryDir: 'bottom' }, // Bottom Left
-      { x: '8%', y: '-160px', rotate: 7, zIndex: 22, entryDir: 'bottom' }, // Bottom Right
+    // Precise scattered offsets: horizontal movement and rotation without vertical overlapping
+    const scatterConfigs = [
+      { x: '12%', rotate: 5, zIndex: 10, entryDir: 'right' },
+      { x: '-15%', rotate: -6, zIndex: 15, entryDir: 'left' },
+      { x: '8%', rotate: 4, zIndex: 12, entryDir: 'right' },
+      { x: '-10%', rotate: -7, zIndex: 18, entryDir: 'bottom' },
+      { x: '10%', rotate: 6, zIndex: 14, entryDir: 'bottom' },
     ];
 
-    const offset = scatterOffsets[index % scatterOffsets.length];
+    const config = scatterConfigs[index % scatterConfigs.length];
     
     return (
       <motion.div
         initial={{ 
           opacity: 0, 
-          x: offset.entryDir === 'left' ? -100 : offset.entryDir === 'right' ? 100 : 0,
-          y: offset.entryDir === 'bottom' ? 100 : 0,
-          rotate: offset.rotate * 2,
+          x: config.entryDir === 'left' ? -100 : config.entryDir === 'right' ? 100 : 0,
+          y: config.entryDir === 'bottom' ? 100 : 0,
+          rotate: config.rotate * 2,
           filter: 'blur(20px)'
         }}
         whileInView={{ 
           opacity: 1, 
-          x: offset.x, 
-          y: offset.y, 
-          rotate: offset.rotate,
+          x: config.x, 
+          y: 0, 
+          rotate: config.rotate,
           filter: 'blur(0px)'
         }}
         viewport={{ once: true, amount: 0.2 }}
@@ -95,28 +95,28 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           ease: [0.22, 1, 0.36, 1],
           delay: index * 0.1 
         }}
-        style={{ zIndex: offset.zIndex }}
-        className="relative w-full max-w-[280px] sm:max-w-[320px] mx-auto mb-[-60px]"
+        style={{ zIndex: config.zIndex }}
+        className="relative w-full max-w-[300px] sm:max-w-[340px] mx-auto mb-10"
       >
         <motion.div
           animate={{
-            rotate: [offset.rotate - 1, offset.rotate + 1, offset.rotate - 1],
-            y: [0, 8, 0],
+            rotate: [config.rotate - 0.5, config.rotate + 0.5, config.rotate - 0.5],
+            y: [0, 5, 0],
           }}
           transition={{
             repeat: Infinity,
-            duration: 5 + index,
+            duration: 6 + index,
             ease: "easeInOut",
           }}
-          className="bg-white p-2.5 pb-10 shadow-[0_15px_40px_rgba(0,0,0,0.12)] border-[0.5px] border-white/40 relative group cursor-pointer"
+          className="bg-white p-2.5 pb-12 shadow-[0_15px_45px_rgba(0,0,0,0.1)] border-[0.5px] border-white/50 relative group cursor-pointer"
         >
           <div className="relative aspect-square w-full overflow-hidden">
             <Image
               src={src}
               alt={`Collage Memory ${index}`}
               fill
-              className="object-cover grayscale-[0.2] contrast-[1.1] transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-110"
-              sizes="(max-width: 768px) 80vw, 30vw"
+              className="object-cover grayscale-[0.1] contrast-[1.05] transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-110"
+              sizes="(max-width: 768px) 90vw, 40vw"
             />
           </div>
           <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -153,16 +153,16 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-6 py-4 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-16 text-center max-w-[180px] w-full"
+        className="glass relative px-5 py-3.5 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-16 text-center max-w-[160px] w-full"
       >
         <div className="absolute inset-0 bg-primary/10 blur-3xl rounded-[3rem] -z-10" />
-        <h2 className="font-headline text-2xl md:text-3xl text-black font-bold tracking-tight neon-text-blue leading-tight">
+        <h2 className="font-headline text-xl md:text-2xl text-black font-bold tracking-tight neon-text-blue leading-tight">
           Maa Kali
         </h2>
-        <div className="text-[8px] text-primary/60 uppercase tracking-[0.4em] mt-1 font-bold font-body">Divine Serenity</div>
+        <div className="text-[7px] text-primary/60 uppercase tracking-[0.4em] mt-1 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Upper Immersive Gallery */}
+      {/* Upper Immersive Gallery - Untouched */}
       <div className="w-full space-y-2 mb-32">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         <div className="flex gap-2">
@@ -182,7 +182,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         <AnimatedImage src={images[9]} index={9} fullWidth />
       </div>
 
-      {/* Scattered Polaroid Collage Section */}
+      {/* Scattered Polaroid Collage Section - Repeated Images */}
       <div className="w-full relative pt-20">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -193,8 +193,8 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           <div className="h-[1px] w-32 bg-primary/30 mx-auto mb-8" />
           <motion.h3 
             animate={{ 
-              scale: [1, 1.05, 1],
-              opacity: [0.8, 1, 0.8]
+              scale: [1, 1.03, 1],
+              opacity: [0.9, 1, 0.9]
             }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="font-headline text-6xl md:text-8xl text-black font-bold tracking-tighter neon-text-blue uppercase"
@@ -203,7 +203,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           </motion.h3>
         </motion.div>
 
-        {/* The Random Scattered Overlapping Collage Container */}
+        {/* Scattered Scrapbook Container - No Vertical Overlapping */}
         <div className="relative flex flex-col items-center w-full px-4 overflow-visible max-w-lg mx-auto">
           {collageImages.map((src, idx) => (
             <PolaroidFrame key={`collage-${idx}`} src={src} index={idx} />
