@@ -1,6 +1,7 @@
+
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import { Heart } from 'lucide-react';
 
 interface Particle {
@@ -12,19 +13,22 @@ interface Particle {
   opacity: number;
 }
 
-export function FloatingParticles() {
+export const FloatingParticles = memo(function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const newParticles: Particle[] = Array.from({ length: 12 }).map((_, i) => ({
+    // High-performance particle count for mobile
+    const newParticles: Particle[] = Array.from({ length: 8 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 8 + 6,
-      duration: Math.random() * 15 + 20,
-      delay: Math.random() * -40,
-      opacity: Math.random() * 0.15 + 0.05,
+      size: Math.random() * 6 + 4,
+      duration: Math.random() * 15 + 15,
+      delay: Math.random() * -30,
+      opacity: Math.random() * 0.12 + 0.05,
     }));
     setParticles(newParticles);
+    
+    return () => setParticles([]);
   }, []);
 
   return (
@@ -59,4 +63,4 @@ export function FloatingParticles() {
       `}</style>
     </div>
   );
-}
+});

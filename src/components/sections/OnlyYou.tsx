@@ -1,6 +1,7 @@
+
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -12,22 +13,33 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
   const [localHearts, setLocalHearts] = useState<{ id: number; x: number; size: number; duration: number; delay: number }[]>([]);
 
   useEffect(() => {
-    const hearts = Array.from({ length: 15 }).map((_, i) => ({
+    if (!isActive) {
+      setIsPlaying(false);
+      setLocalHearts([]);
+      return;
+    }
+
+    // Optimized particle count for local heart animations
+    const hearts = Array.from({ length: 10 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 12 + 8,
-      duration: Math.random() * 10 + 15,
-      delay: Math.random() * -30,
+      size: Math.random() * 10 + 6,
+      duration: Math.random() * 8 + 12,
+      delay: Math.random() * -20,
     }));
     setLocalHearts(hearts);
     
-    return () => setIsPlaying(false);
-  }, []);
+    return () => {
+      setIsPlaying(false);
+      setLocalHearts([]);
+    };
+  }, [isActive]);
 
   const mainImage = PlaceHolderImages.find(img => img.id === 'only_you_main')?.imageUrl;
 
   return (
     <div className="relative min-h-[90vh] flex flex-col items-center py-8 px-4 overflow-hidden">
+      {/* Optimized Local Hearts */}
       <div className="absolute inset-0 pointer-events-none z-0">
         {localHearts.map((h) => (
           <motion.div
@@ -43,9 +55,11 @@ export default function OnlyYouSection({ isActive }: { isActive: boolean }) {
               delay: h.delay,
               ease: "linear"
             }}
-            style={{ willChange: 'transform' }}
             className="absolute"
-            style={{ left: `${h.x}%` }}
+            style={{ 
+              left: `${h.x}%`,
+              willChange: 'transform'
+            }}
           >
             <Heart size={h.size} className="text-primary/30 fill-primary/10" />
           </motion.div>

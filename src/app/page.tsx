@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -73,7 +74,8 @@ export default function SoulfulSerenade() {
         )}
       </div>
 
-      <FloatingParticles />
+      {/* FloatingParticles reset on every tab change using the key prop */}
+      <FloatingParticles key={activeTab} />
 
       <div className="relative z-20 min-h-screen">
         <SectionTransition isActive={activeTab === 'home'}>
