@@ -12,7 +12,7 @@ interface Particle {
 }
 
 interface FloatingParticlesProps {
-  density?: 'normal' | 'high';
+  density?: 'normal' | 'high' | 'ultra';
   active?: boolean;
 }
 
@@ -28,11 +28,14 @@ export const FloatingParticles = memo(function FloatingParticles({
       return;
     }
 
-    const count = density === 'high' ? 15 : 6;
+    let count = 8;
+    if (density === 'high') count = 20;
+    if (density === 'ultra') count = 45;
+
     const newParticles: Particle[] = Array.from({ length: count }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 6 + 4,
+      size: Math.random() * (density === 'ultra' ? 12 : 8) + 4,
       duration: Math.random() * 15 + 15,
       delay: Math.random() * -30,
     }));
@@ -59,7 +62,7 @@ export const FloatingParticles = memo(function FloatingParticles({
         >
           <Heart 
             size={p.size} 
-            className="text-primary/20 fill-primary/5" 
+            className="text-primary/30 fill-primary/10 drop-shadow-[0_0_8px_rgba(13,148,255,0.3)]" 
           />
         </div>
       ))}

@@ -5,9 +5,12 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { FloatingParticles } from '@/components/FloatingParticles';
 
-const heartImages = PlaceHolderImages.filter(img => img.id.startsWith('heart_'));
+const heartImages = heartImagesList();
+
+function heartImagesList() {
+  return PlaceHolderImages.filter(img => img.id.startsWith('heart_'));
+}
 
 interface ExplosionHeart {
   id: number;
@@ -44,8 +47,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div className="relative min-h-[85vh] flex flex-col items-center justify-center py-12">
-      {/* High Density hearts for My Heart Tab */}
-      <FloatingParticles density="high" active={isActive} />
+      {/* Local hearts removed as they are now handled by page.tsx with 'ultra' density */}
 
       {isActive && (phase === 'exploding' || phase === 'revealed') && (
         <div className="hidden">
@@ -73,9 +75,9 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                 transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
                 className="text-primary relative z-10"
               >
-                <Heart size={220} fill="currentColor" />
+                <Heart size={220} fill="currentColor" className="drop-shadow-[0_0_20px_rgba(13,148,255,0.4)]" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                   <span className="font-headline text-white text-xl tracking-tighter font-bold">Click Ji 💙</span>
+                   <span className="font-headline text-white text-xl tracking-tighter font-bold drop-shadow-md">Click Ji 💙</span>
                 </div>
               </motion.div>
               <motion.div 
@@ -131,20 +133,23 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
               <div className="h-[1.5px] w-24 bg-primary/30 mx-auto" />
             </header>
 
-            <div className="relative w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="relative w-full flex flex-col gap-12 items-center">
               {heartImages.map((img, idx) => {
-                const rotation = idx % 2 === 0 ? (idx % 4 + 4) : -(idx % 4 + 4);
+                const rotation = idx % 2 === 0 ? (Math.random() * 5 + 3) : -(Math.random() * 5 + 3);
 
                 return (
                   <motion.div
                     key={img.id}
-                    initial={{ opacity: 0, y: 40, rotate: rotation * 1.5 }}
+                    initial={{ opacity: 0, y: 50, rotate: rotation * 1.5 }}
                     whileInView={{ opacity: 1, y: 0, rotate: rotation }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    style={{ transform: 'translate3d(0,0,0)', willChange: 'transform, opacity' }}
-                    className="relative bg-white p-2 pb-10 shadow-xl border-[0.5px] border-black/5 rounded-none animate-wiggle"
-                    style={{ '--wiggle-rot': `${rotation}deg` } as any}
+                    className="relative bg-white p-2 pb-14 shadow-2xl border-[0.5px] border-black/5 rounded-none animate-wiggle w-full max-w-[90%] sm:max-w-[400px]"
+                    style={{ 
+                      '--wiggle-rot': `${rotation}deg`,
+                      transform: 'translate3d(0,0,0)',
+                      willChange: 'transform, opacity'
+                    } as any}
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-50">
                       <Image
@@ -152,7 +157,7 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
                         alt={img.description}
                         fill
                         className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 25vw"
+                        sizes="(max-width: 768px) 100vw, 400px"
                       />
                     </div>
                   </motion.div>

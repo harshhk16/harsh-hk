@@ -31,6 +31,13 @@ export default function SoulfulSerenade() {
 
   const bgImage = PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl;
 
+  // Determine heart density based on active tab
+  const getHeartDensity = () => {
+    if (activeTab === 'heart') return 'ultra';
+    if (activeTab === 'sukoon' || activeTab === 'home') return 'high';
+    return 'normal';
+  };
+
   return (
     <main className="relative min-h-screen">
       <AnimatePresence>
@@ -73,8 +80,12 @@ export default function SoulfulSerenade() {
         )}
       </div>
 
-      {/* Optimized Floating Hearts for Home Section */}
-      <FloatingParticles key={`particles-${activeTab}`} active={activeTab === 'home' || activeTab === 'sukoon' || activeTab === 'only_you'} />
+      {/* Global Background Blue Hearts - Tab-specific density */}
+      <FloatingParticles 
+        key={`global-particles-${activeTab}`} 
+        active={!loading} 
+        density={getHeartDensity()} 
+      />
 
       <div className="relative z-20 min-h-screen">
         <SectionTransition isActive={activeTab === 'home'}>
