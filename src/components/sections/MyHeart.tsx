@@ -20,13 +20,15 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
   }, [isActive]);
 
   const triggerExplosion = () => {
+    if (phase !== 'idle') return;
+    
     setPhase('exploding');
     // Generate burst particles
-    const hearts = Array.from({ length: 120 }).map((_, i) => ({
+    const hearts = Array.from({ length: 150 }).map((_, i) => ({
       id: i,
       x: 0,
       y: 0,
-      size: Math.random() * 30 + 10,
+      size: Math.random() * 40 + 10,
       angle: Math.random() * 360,
     }));
     setExplosionHearts(hearts);
@@ -39,6 +41,17 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden py-12">
+      {/* Audio Trigger - Starts as soon as click happens (exploding phase) */}
+      {(phase === 'exploding' || phase === 'revealed') && (
+        <div className="hidden">
+          <iframe 
+            width="1" height="1" 
+            src="https://www.youtube.com/embed/k42TDwXU5UE?autoplay=1" 
+            allow="autoplay"
+          ></iframe>
+        </div>
+      )}
+
       <AnimatePresence mode="wait">
         {phase === 'idle' && (
           <motion.div
@@ -46,35 +59,48 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.5, opacity: 0 }}
-            className="flex flex-col items-center gap-12 cursor-pointer"
+            className="flex flex-col items-center gap-12 cursor-pointer relative"
             onClick={triggerExplosion}
           >
-            <div className="relative">
+            <div className="relative flex items-center justify-center">
               <motion.div
                 animate={{ 
-                  scale: [1, 1.1, 1],
-                  filter: ['drop-shadow(0 0 20px rgba(13,148,255,0.3))', 'drop-shadow(0 0 50px rgba(13,148,255,0.6))', 'drop-shadow(0 0 20px rgba(13,148,255,0.3))']
+                  scale: [1, 1.15, 1],
+                  filter: ['drop-shadow(0 0 20px rgba(13,148,255,0.3))', 'drop-shadow(0 0 60px rgba(13,148,255,0.7))', 'drop-shadow(0 0 20px rgba(13,148,255,0.3))']
                 }}
-                transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
+                transition={{ repeat: Infinity, duration: 0.6, ease: "easeInOut" }}
                 className="text-primary relative z-10"
               >
-                <Heart size={200} fill="currentColor" />
+                <Heart size={240} fill="currentColor" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                   <span className="font-headline text-white text-xl md:text-2xl tracking-tighter drop-shadow-md">
+                     Click Here Ji 💙
+                   </span>
+                </div>
               </motion.div>
+              
               {/* Spiritual Auras */}
               <motion.div 
                 animate={{ scale: [1, 2.5], opacity: [0.6, 0] }}
-                transition={{ repeat: Infinity, duration: 2 }}
-                className="absolute inset-0 border-2 border-primary/30 rounded-full"
+                transition={{ repeat: Infinity, duration: 1.5 }}
+                className="absolute inset-0 border-2 border-primary/40 rounded-full"
               />
               <motion.div 
-                animate={{ scale: [1, 3.5], opacity: [0.3, 0] }}
-                transition={{ repeat: Infinity, duration: 3, delay: 0.5 }}
-                className="absolute inset-0 border-2 border-primary/10 rounded-full"
+                animate={{ scale: [1, 4], opacity: [0.2, 0] }}
+                transition={{ repeat: Infinity, duration: 2.5, delay: 0.2 }}
+                className="absolute inset-0 border-2 border-primary/20 rounded-full"
               />
             </div>
-            <p className="font-headline text-2xl text-black/60 tracking-[0.5em] uppercase animate-pulse">
-              Feel My Heart
-            </p>
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+              className="px-6 py-3 rounded-full glass border-white/60 shadow-xl"
+            >
+              <p className="font-body text-black text-sm md:text-base font-bold tracking-wider italic">
+                Aee click to karo pagal Aatam
+              </p>
+            </motion.div>
           </motion.div>
         )}
 
@@ -83,30 +109,39 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             key="exploding"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-white/20 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-center justify-center pointer-events-none"
           >
-            {/* The Burst */}
+            {/* The Massive Burst */}
             {explosionHearts.map((h) => (
               <motion.div
                 key={h.id}
                 initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
                 animate={{ 
-                  x: Math.cos(h.angle) * 800, 
-                  y: Math.sin(h.angle) * 800 - 400,
-                  scale: [0, 1.5, 0.5],
+                  x: Math.cos(h.angle) * 1000, 
+                  y: Math.sin(h.angle) * 1000 - 500,
+                  scale: [0, 2, 0.5],
                   opacity: [1, 1, 0]
                 }}
                 transition={{ duration: 3, ease: "easeOut" }}
                 className="absolute text-primary"
               >
-                <Heart size={h.size} fill="currentColor" className="blur-[1px]" />
+                <Heart size={h.size} fill="currentColor" className="blur-[0.5px]" />
               </motion.div>
             ))}
+            
             {/* Central Glow Particle Burst */}
             <motion.div 
-              animate={{ scale: [0, 20], opacity: [1, 0] }}
-              transition={{ duration: 1.5 }}
-              className="w-20 h-20 bg-primary/40 rounded-full blur-3xl"
+              animate={{ scale: [0, 30], opacity: [0.8, 0] }}
+              transition={{ duration: 2 }}
+              className="w-20 h-20 bg-primary/30 rounded-full blur-[100px]"
+            />
+            
+            {/* Heartbeat Pulse Ring */}
+            <motion.div
+              initial={{ scale: 0, opacity: 1, borderWidth: 10 }}
+              animate={{ scale: 8, opacity: 0, borderWidth: 0 }}
+              transition={{ duration: 1, repeat: 2 }}
+              className="absolute w-40 h-40 border-primary rounded-full"
             />
           </motion.div>
         )}
@@ -116,17 +151,9 @@ export default function MyHeartSection({ isActive }: { isActive: boolean }) {
             key="revealed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            transition={{ duration: 1.5 }}
             className="w-full flex flex-col items-center"
           >
-            {/* Audio integration - stop automatically when tab changes handled by useEffect */}
-            <div className="hidden">
-              <iframe 
-                width="1" height="1" 
-                src="https://www.youtube.com/embed/k42TDwXU5UE?autoplay=1" 
-                allow="autoplay"
-              ></iframe>
-            </div>
-            
             <header className="mb-20 text-center">
               <motion.h2 
                 initial={{ y: 20, opacity: 0 }}

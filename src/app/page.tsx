@@ -26,7 +26,7 @@ export default function SoulfulSerenade() {
   const bgImage = PlaceHolderImages.find(img => img.id === 'global_background')?.imageUrl;
 
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen selection:bg-primary/20 selection:text-primary">
       {/* Premium Cinematic Loading */}
       <AnimatePresence>
         {loading && (
@@ -60,13 +60,13 @@ export default function SoulfulSerenade() {
               src={bgImage}
               alt="Sacred Spiritual Background"
               fill
-              className="object-cover opacity-[0.08] scale-110 blur-[3px]"
+              className="object-cover opacity-[0.16] scale-110 blur-[2px]"
               priority
             />
             {/* Cinematic Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-transparent to-white/90" />
-            <div className="absolute inset-0 bg-spiritual-fog opacity-60" />
-            <div className="absolute inset-0 bg-secondary/10 mix-blend-soft-light" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/60" />
+            <div className="absolute inset-0 bg-spiritual-fog opacity-40" />
+            <div className="absolute inset-0 bg-primary/5 mix-blend-soft-light" />
           </div>
         )}
       </div>
