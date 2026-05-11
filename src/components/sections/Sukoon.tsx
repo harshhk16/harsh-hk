@@ -1,26 +1,102 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Play, Pause } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const images = [
-  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495705/AdobeStock_1640653906_g5qlpp.jpg",
-  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495708/AdobeStock_1560576893_eqpxgg.jpg",
-  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495702/AdobeStock_1296039578_zzkazm.jpg",
-  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495709/AdobeStock_1879634673_ft91f1.jpg",
-  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495707/AdobeStock_1423460327_ljfo2e.jpg",
-  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495703/AdobeStock_1423459798_ztdhtx.jpg"
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495705/AdobeStock_1640653906_g5qlpp.jpg", // 1
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495708/AdobeStock_1560576893_eqpxgg.jpg", // 2
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495702/AdobeStock_1296039578_zzkazm.jpg", // 3
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495709/AdobeStock_1879634673_ft91f1.jpg", // 4
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495707/AdobeStock_1423460327_ljfo2e.jpg", // 5
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778495703/AdobeStock_1423459798_ztdhtx.jpg", // 6
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510740/AdobeStock_1800893720_cxprr0.jpg", // 7
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510738/AdobeStock_1555571309_ppi8zk.jpg", // 8
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510738/AdobeStock_1543715271_waxzjh.jpg", // 9
+  "https://res.cloudinary.com/dso0cbtl9/image/upload/q_auto/f_auto/v1778510738/AdobeStock_1548103247_madyjd.jpg"  // 10
 ];
+
+interface AnimationConfig {
+  x: number;
+  y: number;
+  rotate: number;
+  wiggleDuration: number;
+  wiggleDelay: number;
+}
 
 export default function SukoonSection() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [configs, setConfigs] = useState<AnimationConfig[]>([]);
 
   useEffect(() => {
+    const newConfigs = images.map((_, i) => ({
+      x: i % 3 === 0 ? -100 : i % 3 === 1 ? 100 : 0,
+      y: i % 3 === 2 ? 100 : 0,
+      rotate: i % 2 === 0 ? -5 : 5,
+      wiggleDuration: 4 + Math.random() * 4,
+      wiggleDelay: Math.random() * -5,
+    }));
+    setConfigs(newConfigs);
+    
     return () => setIsPlaying(false);
   }, []);
+
+  const AnimatedImage = ({ src, index, fullWidth = false }: { src: string, index: number, fullWidth?: boolean }) => {
+    const config = configs[index];
+    if (!config) return null;
+
+    return (
+      <motion.div
+        initial={{ 
+          opacity: 0, 
+          x: config.x, 
+          y: config.y, 
+          rotate: config.rotate,
+          filter: 'blur(20px)'
+        }}
+        whileInView={{ 
+          opacity: 1, 
+          x: 0, 
+          y: 0, 
+          rotate: 0,
+          filter: 'blur(0px)'
+        }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+        className={cn(
+          "relative group overflow-hidden rounded-[2rem] border-4 border-white shadow-xl shadow-primary/5 mb-8",
+          fullWidth ? "aspect-[16/9] w-full" : "aspect-square w-full"
+        )}
+      >
+        <motion.div
+          animate={{
+            rotate: [-1, 1, -1],
+            y: [-5, 5, -5],
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: config.wiggleDuration,
+            ease: "easeInOut",
+            delay: config.wiggleDelay
+          }}
+          className="w-full h-full"
+        >
+          <Image
+            src={src}
+            alt={`Sukoon Memory ${index + 1}`}
+            fill
+            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+          />
+          {/* Soft blue glow overlay */}
+          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.1)] opacity-40 pointer-events-none" />
+        </motion.div>
+      </motion.div>
+    );
+  };
 
   return (
     <div className="flex flex-col items-center max-w-6xl mx-auto px-4 pb-32">
@@ -97,106 +173,38 @@ export default function SukoonSection() {
         <div className="absolute inset-0 bg-primary/5 rounded-[2.5rem] blur-xl -z-10" />
       </motion.div>
 
-      {/* Divine Gallery Layout - Mobile Optimized */}
-      <div className="w-full space-y-8 md:space-y-12">
+      {/* Divine Gallery Layout */}
+      <div className="w-full space-y-4 md:space-y-8">
         
-        {/* IMAGE 1 - Full Width */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          animate={{ y: [0, -10, 0] }}
-          transition={{ 
-            y: { repeat: Infinity, duration: 7, ease: "easeInOut" },
-            default: { duration: 1.2 }
-          }}
-          className="relative aspect-[16/9] w-full group overflow-hidden rounded-[2rem] border-4 border-white shadow-xl shadow-primary/5"
-        >
-          <Image
-            src={images[0]}
-            alt="Divine Maa Kali"
-            fill
-            className="object-cover transition-transform duration-1000 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.05)] pointer-events-none" />
-          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-        </motion.div>
+        {/* ROW 1: Hero 1 */}
+        <AnimatedImage src={images[0]} index={0} fullWidth />
 
-        {/* IMAGE 2 + IMAGE 3 - Side by Side on Mobile */}
+        {/* ROW 2: Grid 1 */}
         <div className="grid grid-cols-2 gap-4 md:gap-8">
-          {[images[1], images[2]].map((src, idx) => (
-            <motion.div
-              key={src}
-              initial={{ opacity: 0, x: idx === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              animate={{ y: [0, idx % 2 === 0 ? 8 : -8, 0] }}
-              transition={{ 
-                y: { repeat: Infinity, duration: 6 + idx, ease: "easeInOut" },
-                default: { duration: 1.2 }
-              }}
-              whileHover={{ scale: 1.05, zIndex: 10 }}
-              className="relative aspect-square rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border-2 md:border-4 border-white shadow-lg group"
-            >
-              <Image
-                src={src}
-                alt={`Spiritual Image ${idx + 2}`}
-                fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-            </motion.div>
-          ))}
+          <AnimatedImage src={images[1]} index={1} />
+          <AnimatedImage src={images[2]} index={2} />
         </div>
 
-        {/* IMAGE 4 + IMAGE 5 - Side by Side on Mobile */}
+        {/* ROW 3: Grid 2 */}
         <div className="grid grid-cols-2 gap-4 md:gap-8">
-          {[images[3], images[4]].map((src, idx) => (
-            <motion.div
-              key={src}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              animate={{ y: [0, idx % 2 === 0 ? -8 : 8, 0] }}
-              transition={{ 
-                y: { repeat: Infinity, duration: 5 + idx, ease: "easeInOut" },
-                default: { duration: 1.2 }
-              }}
-              whileHover={{ scale: 1.05, zIndex: 10 }}
-              className="relative aspect-square rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border-2 md:border-4 border-white shadow-lg group"
-            >
-              <Image
-                src={src}
-                alt={`Spiritual Image ${idx + 4}`}
-                fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-            </motion.div>
-          ))}
+          <AnimatedImage src={images[3]} index={3} />
+          <AnimatedImage src={images[4]} index={4} />
         </div>
 
-        {/* IMAGE 6 - Full Width */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          animate={{ y: [0, 10, 0] }}
-          transition={{ 
-            y: { repeat: Infinity, duration: 8, ease: "easeInOut" },
-            default: { duration: 1.2 }
-          }}
-          className="relative aspect-[16/9] w-full group overflow-hidden rounded-[2rem] border-4 border-white shadow-xl shadow-primary/5"
-        >
-          <Image
-            src={images[5]}
-            alt="Divine Atmosphere"
-            fill
-            className="object-cover transition-transform duration-1000 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(13,148,255,0.05)] pointer-events-none" />
-          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-        </motion.div>
+        {/* ROW 4: Hero 2 */}
+        <AnimatedImage src={images[5]} index={5} fullWidth />
+
+        {/* ROW 5: Hero 3 (NEW) */}
+        <AnimatedImage src={images[6]} index={6} fullWidth />
+
+        {/* ROW 6: Grid 3 (NEW) */}
+        <div className="grid grid-cols-2 gap-4 md:gap-8">
+          <AnimatedImage src={images[7]} index={7} />
+          <AnimatedImage src={images[8]} index={8} />
+        </div>
+
+        {/* ROW 7: Hero 4 (NEW) */}
+        <AnimatedImage src={images[9]} index={9} fullWidth />
 
       </div>
     </div>
