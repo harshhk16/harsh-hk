@@ -62,7 +62,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
   };
 
   const PolaroidFrame = ({ src, index }: { src: string, index: number }) => {
-    // Precise scattered offsets: horizontal movement and rotation without vertical overlapping
+    // Config for scattered but non-overlapping vertical layout
     const scatterConfigs = [
       { x: '12%', rotate: 5, zIndex: 10, entryDir: 'right' },
       { x: '-15%', rotate: -6, zIndex: 15, entryDir: 'left' },
@@ -96,7 +96,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
           delay: index * 0.1 
         }}
         style={{ zIndex: config.zIndex }}
-        className="relative w-full max-w-[300px] sm:max-w-[340px] mx-auto mb-10"
+        className="relative w-full max-w-[300px] sm:max-w-[340px] mx-auto mb-16"
       >
         <motion.div
           animate={{
@@ -108,7 +108,7 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
             duration: 6 + index,
             ease: "easeInOut",
           }}
-          className="bg-white p-2.5 pb-12 shadow-[0_15px_45px_rgba(0,0,0,0.1)] border-[0.5px] border-white/50 relative group cursor-pointer"
+          className="bg-white p-2.5 pb-16 shadow-[0_15px_45px_rgba(0,0,0,0.1)] border-[0.5px] border-white/50 relative group cursor-pointer"
         >
           <div className="relative aspect-square w-full overflow-hidden">
             <Image
@@ -140,30 +140,30 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         </div>
       )}
 
-      {/* Maa Kali Divine Header */}
+      {/* Maa Kali Divine Header - ENLARGED */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ 
           opacity: 1, 
-          y: [0, -8, 0],
-          rotate: [0, 0.5, 0, -0.5, 0]
+          y: [0, -12, 0],
+          rotate: [0, 0.8, 0, -0.8, 0]
         }}
         transition={{ 
           opacity: { duration: 1.5 }, 
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-5 py-3.5 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-16 text-center max-w-[160px] w-full"
+        className="glass relative px-12 py-10 md:px-20 md:py-14 rounded-[4rem] border-[0.5px] border-primary/20 shadow-2xl mb-24 text-center max-w-[420px] w-full"
       >
-        <div className="absolute inset-0 bg-primary/10 blur-3xl rounded-[3rem] -z-10" />
-        <h2 className="font-headline text-xl md:text-2xl text-black font-bold tracking-tight neon-text-blue leading-tight">
+        <div className="absolute inset-0 bg-primary/10 blur-[100px] rounded-[4rem] -z-10" />
+        <h2 className="font-headline text-4xl md:text-6xl text-black font-bold tracking-tight neon-text-blue leading-tight mb-2">
           Maa Kali
         </h2>
-        <div className="text-[7px] text-primary/60 uppercase tracking-[0.4em] mt-1 font-bold font-body">Divine Serenity</div>
+        <div className="text-xs md:text-sm text-primary/70 uppercase tracking-[0.6em] font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Upper Immersive Gallery - Untouched */}
-      <div className="w-full space-y-2 mb-32">
+      {/* Upper Immersive Gallery */}
+      <div className="w-full space-y-2 mb-40">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         <div className="flex gap-2">
           <AnimatedImage src={images[1]} index={1} />
@@ -182,28 +182,28 @@ export default function SukoonSection({ isActive }: { isActive?: boolean }) {
         <AnimatedImage src={images[9]} index={9} fullWidth />
       </div>
 
-      {/* Scattered Polaroid Collage Section - Repeated Images */}
+      {/* Scattered Polaroid Collage Section */}
       <div className="w-full relative pt-20">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-24"
+          className="text-center mb-32"
         >
-          <div className="h-[1px] w-32 bg-primary/30 mx-auto mb-8" />
+          <div className="h-[1px] w-48 bg-primary/30 mx-auto mb-10" />
           <motion.h3 
             animate={{ 
-              scale: [1, 1.03, 1],
-              opacity: [0.9, 1, 0.9]
+              scale: [1, 1.05, 1],
+              opacity: [0.8, 1, 0.8]
             }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="font-headline text-6xl md:text-8xl text-black font-bold tracking-tighter neon-text-blue uppercase"
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="font-headline text-7xl md:text-9xl text-black font-bold tracking-tighter neon-text-blue uppercase"
           >
             Sukoon
           </motion.h3>
         </motion.div>
 
-        {/* Scattered Scrapbook Container - No Vertical Overlapping */}
+        {/* Scattered Scrapbook Container - Fixed Overlap */}
         <div className="relative flex flex-col items-center w-full px-4 overflow-visible max-w-lg mx-auto">
           {collageImages.map((src, idx) => (
             <PolaroidFrame key={`collage-${idx}`} src={src} index={idx} />
