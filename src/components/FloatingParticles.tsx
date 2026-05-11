@@ -17,14 +17,14 @@ export const FloatingParticles = memo(function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    // High-performance particle count for mobile
-    const newParticles: Particle[] = Array.from({ length: 8 }).map((_, i) => ({
+    // Highly optimized particle count for mobile stability
+    const newParticles: Particle[] = Array.from({ length: 6 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
-      size: Math.random() * 6 + 4,
-      duration: Math.random() * 15 + 15,
-      delay: Math.random() * -30,
-      opacity: Math.random() * 0.12 + 0.05,
+      size: Math.random() * 5 + 3,
+      duration: Math.random() * 10 + 15,
+      delay: Math.random() * -20,
+      opacity: Math.random() * 0.1 + 0.05,
     }));
     setParticles(newParticles);
     
@@ -41,8 +41,9 @@ export const FloatingParticles = memo(function FloatingParticles() {
             left: `${p.x}%`,
             bottom: '-10%',
             opacity: p.opacity,
-            animation: `float-up-gpu ${p.duration}s linear infinite ${p.delay}s`,
+            animation: `float-up-optimized ${p.duration}s linear infinite ${p.delay}s`,
             willChange: 'transform',
+            transform: 'translate3d(0,0,0)'
           }}
         >
           <Heart 
@@ -52,12 +53,12 @@ export const FloatingParticles = memo(function FloatingParticles() {
         </div>
       ))}
       <style jsx>{`
-        @keyframes float-up-gpu {
+        @keyframes float-up-optimized {
           0% {
             transform: translate3d(0, 0, 0) rotate(0deg);
           }
           100% {
-            transform: translate3d(0, -120vh, 0) rotate(360deg);
+            transform: translate3d(0, -115vh, 0) rotate(360deg);
           }
         }
       `}</style>
