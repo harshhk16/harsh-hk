@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -34,11 +33,10 @@ export default function SukoonSection() {
 
   useEffect(() => {
     const newConfigs = images.map((_, i) => {
-      // Create mixed entry directions: Left, Right, Bottom
       const directions = [
-        { x: -100, y: 0, rotate: -15 }, // From Left
-        { x: 100, y: 0, rotate: 15 },  // From Right
-        { x: 0, y: 100, rotate: 0 },   // From Bottom
+        { x: -100, y: 0, rotate: -15 },
+        { x: 100, y: 0, rotate: 15 },
+        { x: 0, y: 100, rotate: 0 },
       ];
       const selectedDir = directions[i % directions.length];
       
@@ -134,26 +132,26 @@ export default function SukoonSection() {
         </div>
       )}
 
-      {/* Floating Music Controller */}
+      {/* Floating Music Controller - LARGER */}
       <motion.div
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="fixed top-24 right-4 z-[40]"
+        className="fixed top-24 right-6 z-[40]"
       >
         <motion.button
           onClick={() => setIsPlaying(!isPlaying)}
           whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.9 }}
           className={cn(
-            "w-12 h-12 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
+            "w-16 h-16 rounded-full flex items-center justify-center glass border-white/80 shadow-2xl transition-all duration-700",
             isPlaying ? "bg-primary/20 text-primary animate-pulse" : "bg-white/95 text-black"
           )}
         >
-          {isPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" className="ml-0.5" />}
+          {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1" />}
         </motion.button>
       </motion.div>
 
-      {/* Luxury Header Box */}
+      {/* Luxury Header Box - TEXT LARGER */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ 
@@ -166,16 +164,16 @@ export default function SukoonSection() {
           y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
           rotate: { repeat: Infinity, duration: 8, ease: "easeInOut" }
         }}
-        className="glass relative px-8 py-5 rounded-[2rem] border-[0.5px] border-primary/20 shadow-2xl mb-10 text-center max-w-[240px] w-full"
+        className="glass relative px-10 py-8 rounded-[2.5rem] border-[0.5px] border-primary/20 shadow-2xl mb-12 text-center max-w-[320px] w-full"
       >
-        <div className="absolute inset-0 bg-primary/5 blur-xl rounded-[2rem] -z-10" />
-        <h2 className="font-headline text-3xl md:text-5xl text-black font-bold tracking-tight neon-text-blue">
+        <div className="absolute inset-0 bg-primary/5 blur-2xl rounded-[2.5rem] -z-10" />
+        <h2 className="font-headline text-5xl md:text-7xl text-black font-bold tracking-tight neon-text-blue">
           Maa Kali
         </h2>
-        <div className="text-[8px] text-primary/60 uppercase tracking-[0.4em] mt-2 font-bold font-body">Divine Serenity</div>
+        <div className="text-[10px] text-primary/60 uppercase tracking-[0.5em] mt-4 font-bold font-body">Divine Serenity</div>
       </motion.div>
 
-      {/* Gallery Layout - Optimized for Phone View with tighter gaps */}
+      {/* Gallery Layout - Optimized for Phone View */}
       <div className="w-full space-y-0.5 px-1">
         <AnimatedImage src={images[0]} index={0} fullWidth />
         
